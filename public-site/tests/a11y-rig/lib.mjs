@@ -40,18 +40,27 @@ export function serve() {
   });
 }
 export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-let nextPort = 9400 + Math.floor(Math.random() * 300);
 
 export async function launch({ args = [] } = {}) {
   const site = await serve();
-  const port = nextPort++;
   const profile = mkdtempSync(join(tmpdir(), "ft-dc-"));
   const chrome = spawn(process.env.CHROME_PATH ?? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
-    ["--headless=new", `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`, "--no-first-run", "--hide-scrollbars=false", ...args, "about:blank"], { stdio: "ignore" });
+    ["--headless=new", "--remote-debugging-port=0", `--user-data-dir=${profile}`, "--no-first-run", "--hide-scrollbars=false", ...args, "about:blank"], { stdio: "ignore" });
+  // Chrome writes its chosen port in this profile, so a previous test cannot answer for it.
+  let port;
   let target;
   for (let i = 0; i < 60; i++) {
-    try { target = (await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find((t) => t.type === "page"); if (target) break; } catch {}
+    try {
+      port = Number(readFileSync(join(profile, "DevToolsActivePort"), "utf8").split("\n")[0]);
+      target = (await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find((t) => t.type === "page");
+      if (target) break;
+    } catch {}
     await sleep(200);
+  }
+  if (!target) {
+    chrome.kill();
+    site.close();
+    throw new Error("Chrome did not open a test tab");
   }
   const s = await connect(target.webSocketDebuggerUrl, site);
   // Another tab in the same browser and profile, so it shares the page's saved progress, as a learner's second tab does.
