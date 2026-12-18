@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "vite",
     "preview": "vite preview",
-    "build": "tsc --noEmit && vite build",
+    "build": "tsc --noEmit && vite build && node prerender.js",
     "dev:testing": "vite --mode testing",
     "build:testing": "tsc --noEmit && vite build --mode testing",
     "build:test": "tsc --noEmit && vite build --mode test",

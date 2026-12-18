@@ -15,6 +15,7 @@ const onlyOwnServer = {
    "friends" is the public site plus a welcome for the friends who test it, deployed only to the friend-test address. */
 export default defineConfig(({ mode }) => ({
   plugins: [onlyOwnServer],
+  appType: mode === "production" ? "mpa" : "spa",
   // light-dark() needs these versions. Older targets make the build rewrite it into an OS-setting toggle, which breaks the theme override.
   build: { outDir: mode === "test" ? "dist-test" : mode === "testing" ? "dist-testing" : mode === "friends" ? "dist-friends" : "dist", cssTarget: ["chrome123", "firefox120", "safari17.5"] },
 }));
