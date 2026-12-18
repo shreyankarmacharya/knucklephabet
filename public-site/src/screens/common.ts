@@ -59,17 +59,18 @@ const saveNote = () => (storage.ok ? "" : `<p class="save-off">This browser is n
 
 /** The header, the save warning and the footer around a screen. `current` names the page the nav marks as current. */
 export function shell(current: string, body: string, cls = "", fill = false) {
+  const reference = import.meta.env.SSR || location.pathname !== "/";
   const link = (href: string, name: string, key: string) => `<a href="${href}" ${current === key ? 'aria-current="page"' : ""}>${name}</a>`;
   const on = live.state === "loading" || live.state === "ready" || live.state === "idle";
   const chip = live.state === "loading" ? "Camera is starting. Turn it off" : live.state === "idle" ? "Camera is on only when you sign. Turn it off" : "Camera is on. Turn it off";
   return `<header class="top">
-    <a class="brand" href="#/">Knucklephabet</a>
-    <nav aria-label="Pages">${link("#/", "Home", "home")}${link("#/course", "All 26", "course")}${link("#/me", "You can spell", "me")}</nav>
+    <a class="brand" href="${reference ? "/" : "#/"}">Knucklephabet</a>
+    <nav aria-label="Pages">${link(reference ? "/" : "#/", "Home", "home")}${reference ? link("/alphabet/", "All 26", "chart") : link("#/course", "All 26", "course")}${link(reference ? "/#/me" : "#/me", "You can spell", "me")}</nav>
     ${on ? `<button class="cam-chip" data-do="nocam">${chip}</button>` : ""}
   </header>
   ${saveNote()}
   <main id="main" tabindex="-1" class="${cls}" ${fill ? "data-fill" : ""}>${body}</main>
-  <footer>${handSwitch()}<span>Video never leaves your device</span><a href="#/about">About</a><a href="#/privacy">Privacy</a></footer>`;
+  <footer>${handSwitch()}<span>Video never leaves your device</span><a href="/alphabet/">ASL alphabet chart</a><a href="/about/">About</a><a href="/privacy/">Privacy</a></footer>`;
 }
 
 /** A word's letters as tiles, each opening its own step of the name, or shown without links. */

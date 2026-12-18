@@ -4,7 +4,7 @@ Knucklephabet is a free website that teaches beginners the American Sign Languag
 
 Hand tracking and the letter model both run in your browser, so no video leaves your device.
 
-Try it at **[knucklephabet.vercel.app](https://knucklephabet.vercel.app)**. It needs a laptop or desktop with a webcam.
+Try it at **[knucklephabet.vercel.app](https://knucklephabet.vercel.app)**. Camera practice needs a laptop or desktop with a webcam. You can browse the [ASL alphabet chart](https://knucklephabet.vercel.app/alphabet/) and compare letters on a phone or with JavaScript off.
 
 | A lesson | Your progress |
 |---|---|
@@ -44,6 +44,10 @@ npm run typecheck    # type check only
 npm test             # unit tests
 npm run build        # type check and production build into dist/
 ```
+
+`npm run build` renders the home page, alphabet chart, letter guides, comparisons, About and Privacy as HTML. The public paths in `src/publicPages.ts` also supply the sitemap. Keep the revision dates in `src/seo.ts` tied to significant content changes. Name links, quizzes and progress still use fragments. The camera reader loads only when you start the camera.
+
+Run `npm run preview` to check the production build, including real 404s. The deploy folder is the complete contents of `public-site/dist/`, including the generated subdirectories, verification file and `vercel.json`. The configuration keeps trailing slashes on page paths and caches fingerprinted assets for one year. No fallback rewrite is needed.
 
 `npm run build:test` builds `dist-test/`, which the browser checks in `public-site/tests/a11y-rig/` run against. `npm run rig` builds it and runs every check. The checks need Chrome. Set `CHROME_PATH` if it is not in the default macOS location. See [public-site/tests/a11y-rig/README.md](public-site/tests/a11y-rig/README.md) for details.
 

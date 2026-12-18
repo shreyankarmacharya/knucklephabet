@@ -30,20 +30,26 @@ function nameHero() {
   const has = letters.length;
   return shell(
     "home",
-    `<form class="ask" data-form="spell" novalidate>
+    `<div class="name-start" data-fill>
+    <form class="ask" data-form="spell" novalidate>
       <h1><label for="name">${started() ? "What shall we spell?" : "What's your name?"}</label></h1>
-      <input id="name" name="word" value="${esc(shown)}" maxlength="30" autocomplete="off" spellcheck="false" placeholder="Type it" aria-describedby="line fix">
+      <input id="name" name="word" ${import.meta.env.SSR ? "disabled" : ""} value="${esc(shown)}" maxlength="30" autocomplete="off" spellcheck="false" placeholder="Type it" aria-describedby="line fix">
       <p id="line">${nameLine(letters)}</p>
       <p id="fix" role="status">${nameNote(shown)}</p>
-      ${started() ? "" : `<p class="first-about">New here? <a href="#/about">Read what Knucklephabet can and can't do</a>.</p>`}
+      ${started() ? "" : `<p class="first-about">To spell your name in American Sign Language (ASL), sign each letter in order. For Sam, sign S, A, then M. <a href="/alphabet/">See the ASL alphabet chart</a>.</p>`}
     </form>
     <div class="strip" id="strip">${columns(letters)}</div>
     <div class="actions">
       <a class="btn" id="go" href="#/sign/${nameSet(letters)}/0" ${has ? "" : "hidden"}>Sign it with me</a>
       ${started() ? "" : `<a class="btn line" href="#/sign/${nextLesson()}/0">Or start with ${list(D.LESSONS[nextLesson()])}</a>`}
-    </div>`,
+    </div>
+    </div>
+    <section class="intro">
+      <h2>Free ASL fingerspelling practice</h2>
+      <p>Type a name to see the handshapes. On a laptop or desktop, sign each letter to your webcam and Knucklephabet tells you what it saw. Your video stays on your device.</p>
+      <p>The camera checks 24 letters. You draw J and Z in the air and check them yourself. On a phone you can browse the drawings and send a friend their name. <a href="/about/">What Knucklephabet can and can't do</a></p>
+    </section>`,
     "name-page",
-    true,
   );
 }
 
@@ -149,7 +155,8 @@ export const course: Page = {
     const next = nextLesson();
     return shell(
       "course",
-      `<h1 class="title">The whole alphabet, three at a time</h1>
+      `<h1 class="title">ASL fingerspelling lessons</h1>
+    <p class="chart-link">Start with a group or <a href="/alphabet/">look up a single letter in the chart</a>.</p>
     <ol class="wall">${D.LESSONS.map((g, i) => {
       const done = [...g].filter(known).length;
       const note = done === g.length ? "Learned" : i === next ? "Up next" : done ? `${done} of ${g.length}` : "";

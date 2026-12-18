@@ -3,17 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Knucklephabet: spell your name in ASL</title>
+<link rel="preload" href="/src/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="description" content="Learn the ASL alphabet with your own hands. Free, in your browser.">
+<!-- page -->
+<title>Learn the ASL alphabet and spell your name | Knucklephabet</title>
+<link rel="canonical" href="https://knucklephabet.vercel.app/">
+<!-- end page -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Knucklephabet">
-<meta property="og:title" content="Spell your name in ASL">
-<meta property="og:description" content="Learn the ASL alphabet with your own hands. Free, in your browser.">
-<link rel="canonical" href="https://knucklephabet.vercel.app/">
-<meta property="og:url" content="https://knucklephabet.vercel.app/">
 <meta property="og:image" content="https://knucklephabet.vercel.app/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -30,9 +29,13 @@
 </dialog>
 <section id="privacy-notice" class="note" aria-label="Privacy" hidden>
   <p><b>Privacy.</b> Your camera picture is read in this browser. It is never recorded or sent anywhere. Your name and progress are saved in this browser only. Like any website, the company that hosts this site can see your IP address.</p>
-  <a class="btn line" href="#/privacy" data-do="privacy-ok">Read the details</a>
+  <a class="btn line" href="/privacy/" data-do="privacy-ok">Read the details</a>
   <button class="btn" data-do="privacy-ok">Got it</button>
 </section>
+<noscript>
+  <style>.handed, .name-start :is(input, #line, #strip, .actions), .shape button, a[href*="#/"], #privacy-notice { display: none; }</style>
+  <p class="fine">Name and camera practice need JavaScript. You can still <a href="/alphabet/">browse all 26 ASL letters</a>.</p>
+</noscript>
 <div id="app"></div>
 <div id="say" class="vh" aria-live="polite"></div>
 <div id="cam-status" class="vh" role="status"></div>

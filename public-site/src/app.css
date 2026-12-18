@@ -918,7 +918,7 @@ footer a { display: inline-flex; align-items: center; min-height: 32px; }
   gap: 16px;
   padding: 32px var(--pad) 24px;
 }
-.policy h1 { font-size: clamp(36px, 6vw, 56px); font-weight: 800; font-stretch: 125%; line-height: 1.1; }
+.policy h1 { font-size: clamp(27px, 8vw, 56px); overflow-wrap: anywhere; font-weight: 800; font-stretch: 125%; line-height: 1.1; }
 .policy h2 { font-size: 22px; margin-top: 12px; }
 .policy p,
 .policy li { max-width: 62ch; }
@@ -990,3 +990,53 @@ button.inline {
 /* Above the friend testers' welcome heading: smaller and quieter than the letter itself. */
 #friends-note .friends-links { font-size: 15px; color: var(--sub); }
 #friends-note .friends-links a { color: var(--ink); text-underline-offset: 3px; }
+
+@media (min-width: 761px) {
+  .name-page .strip:has(.empty) { min-height: 100px; }
+}
+.name-start { display: flex; flex-direction: column; }
+.intro, .guide {
+  display: grid;
+  gap: 16px;
+  padding: 24px var(--pad);
+  margin-inline: auto;
+  width: min(100%, 1100px);
+}
+.intro { max-width: 720px; }
+.first-about { max-width: 68ch; }
+.chart-link { padding: 0 var(--pad) 20px; }
+.guide .title, .guide .alike { padding: 0; }
+.guide .alike { margin-block: 12px; }
+.guide .letters, .examples {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 130px), 1fr));
+}
+.tile {
+  background: var(--field);
+  color: var(--on);
+  display: grid;
+  justify-items: center;
+  padding: 16px 8px;
+  font-size: 28px;
+  text-decoration: none;
+}
+.tile:focus-visible { outline: 3px solid var(--on); outline-offset: -6px; }
+.tile:hover b { text-decoration: underline; }
+.letter-art { width: min(85%, 180px); height: auto; aspect-ratio: 3 / 4; object-fit: contain; }
+.left .letter-art:not(.fixed) { transform: scaleX(-1); }
+@media (forced-colors: active) {
+  .letter-art { forced-color-adjust: none; background: white; }
+}
+.examples {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  gap: 20px;
+}
+.examples .tile { margin-bottom: 8px; }
+.examples .letter-art { width: min(90%, 240px); }
+.directions { display: grid; align-content: center; gap: 16px; }
+.directions .btn { justify-self: start; }
+@media (max-width: 600px) {
+  .examples { grid-template-columns: repeat(2, minmax(0, 1fr)); overflow-wrap: anywhere; }
+  .directions, .examples figure:only-of-type { grid-column: 1 / -1; }
+}

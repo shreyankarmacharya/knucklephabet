@@ -47,6 +47,12 @@ const fresh = async (s) => { await s.go("#/"); await s.go("#/sign/0/0"); };
 {
   const s = await open(FAKE);
   await fresh(s);
+  const cameraFiles = () => s.run(`performance.getEntriesByType('resource').map(r => r.name).filter(url => /reader-|[.]wasm|[.]task|[.]onnx|vision_wasm/.test(url))`);
+  check("no camera downloads before activation", (await cameraFiles()).length === 0);
+  await s.run(`ACTIONS.camgo(); ACTIONS.nocam(); true`);
+  await sleep(500);
+  check("cancelling while the reader loads never asks for a camera", await s.run(`__asks === 0 && live.state === 'off'`));
+  await fresh(s);
   check("asks first (no camera before a click)", (await s.streams()).opened === 0 && await s.run(`!!document.querySelector('[data-do=camgo]')`));
   await s.click("[data-do=camgo]");
   check("shows the loading box at once", await s.until(`CAM==='loading' && document.querySelector('.cam-state h2')?.textContent.includes('hand reader')`, 4000));
@@ -193,8 +199,9 @@ const fresh = async (s) => { await s.go("#/"); await s.go("#/sign/0/0"); };
   const s = await open(FAKE);
   await fresh(s);
   await s.click("[data-do=camgo]");
-  await s.until(`live.state==='ready'`);
-  await s.run(`T.letter==='b'`);
+  const ready = await s.until(`live.state==='ready'`);
+  check("study: camera ready before simulated readings", ready, await s.run(`[live.state, live.message, T.letter]`));
+  check("study: the target is B", await s.run(`T.letter==='b'`));
   // The fake camera keeps sending its own "no hand" readings, so each scripted run happens inside one uninterrupted step.
   const run = (steps) => s.run(`(()=>{const out=[];const f=(l,a,b)=>{for(let t=a;t<=b;t+=100)onReading(l?{letter:l,probability:1}:null,t)};${steps};return out})()`);
   const r = await run(`f('k',0,300);out.push([T.state,T.read]);f('b',400,700);out.push(T.state);f('k',800,800);f('b',900,1300);out.push(T.state);f('b',1400,1500);out.push(T.state)`);

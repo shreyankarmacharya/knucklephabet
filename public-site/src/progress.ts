@@ -110,12 +110,14 @@ export function checkSaving() {
 }
 
 /* Read before any other module reads progress. Testers who saved under the old key keep it. */
-try {
-  migrateOldKey(localStorage);
-} catch {}
-const first = read();
-if (first.ok && first.value) adopt(first.value);
-checkSaving();
+if (!import.meta.env.SSR) {
+  try {
+    migrateOldKey(localStorage);
+  } catch {}
+  const first = read();
+  if (first.ok && first.value) adopt(first.value);
+  checkSaving();
+}
 
 /** Calls `changed` when another tab saved or browser data was cleared, at the moments a tab takes that in. */
 export function watchOtherTabs(changed: () => void) {

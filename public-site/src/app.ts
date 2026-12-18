@@ -4,6 +4,7 @@ import { speller } from "./letters";
 import { live, mount, pretend, pretending, REAL, setPaused, turnOff, turnOn } from "./live";
 import { nameLetters, nameNote, nameSet } from "./names";
 import { checkSaving, learn, lessonOf, replace, RETURNING, S, sync, update, watchOtherTabs } from "./progress";
+import { pageForPath, pageTitle as publicTitle } from "./publicPages";
 import { paint, setAim, start, startFresh } from "./router";
 import { resetScreen, screen } from "./screen";
 import { CAMERA_ACTIONS, onReading, pretendControl, waitingOn, watchCamera } from "./screens/camera";
@@ -17,7 +18,8 @@ import { newQuiz, onward, Q, selfCheck, setQ, sign, T, untarget } from "./step";
 import { copy, empty, type Saved } from "./store";
 import { byId, hard, phone, phoneQuery, theme, TOOLS, U } from "./view";
 
-const PAGES = { home, name, course, sign: lesson, compare, test, warm, me, spell, hi, privacy, about };
+const entry = pageForPath(location.pathname);
+const PAGES = { [location.pathname]: entry ?? home, home, name, course, sign: lesson, compare, test, warm, me, spell, hi, privacy, about };
 
 /* Each page names itself, for the tab, the history and screen readers. */
 function pageTitle(page: string, rest: string[]) {
@@ -48,8 +50,8 @@ function pageTitle(page: string, rest: string[]) {
 
 function after(page: string, rest: string[]) {
   fit();
-  if (page !== "privacy") screen.shapeFrom = null;
-  document.title = pageTitle(page, rest);
+  if (page !== "privacy" && entry?.path !== "/privacy/") screen.shapeFrom = null;
+  document.title = entry && page === location.pathname ? publicTitle(entry) : pageTitle(page, rest);
   // A one-time note counts as seen once it was on screen, which is saved on leaving.
   screen.noteShown ||= !!document.querySelector('[data-once="spacing"]');
   screen.reminderShown ||= !!document.querySelector('[data-once="reminder"]');
@@ -95,7 +97,7 @@ watchOtherTabs(theme);
 /* The notice sits above the page, outside what is redrawn, so it stays put until it is dismissed. Nothing opens over the
    lesson and focus is never moved to it, so it cannot get in the way of the camera or the buttons. */
 const privacyBar = document.getElementById("privacy-notice");
-if (privacyBar) privacyBar.hidden = !!S.privacySeen;
+if (privacyBar) privacyBar.hidden = !!S.privacySeen || entry?.path !== "/";
 
 function hideNotice() {
   if (!privacyBar) return;
@@ -109,7 +111,7 @@ function hideNotice() {
 /* The phone warning is a real modal: the page behind it is inert, focus stays inside, and Escape closes it. */
 const phoneBar = document.getElementById("phone-notice") as HTMLDialogElement | null;
 function showPhoneNotice() {
-  if (phoneBar && !phoneBar.open) phoneBar.showModal();
+  if (entry?.path === "/" && phoneBar && !phoneBar.open) phoneBar.showModal();
 }
 phoneBar?.addEventListener("close", () => {
   // Closed because the device became a laptop is not the learner dismissing it.
@@ -119,7 +121,7 @@ phoneBar?.addEventListener("close", () => {
 if (phone()) showPhoneNotice();
 
 addEventListener("resize", fit);
-phoneQuery.addEventListener("change", () => {
+phoneQuery?.addEventListener("change", () => {
   if (phone() && !screen.phoneDismissed) showPhoneNotice();
   // A touch screen that gains a mouse or trackpad can practise now, so the warning no longer applies.
   else if (!phone()) phoneBar?.close();

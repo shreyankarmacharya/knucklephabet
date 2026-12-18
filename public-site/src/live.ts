@@ -5,11 +5,12 @@
 // "idle": still wanted, but released, so the browser's camera light goes out.
 import { announcer } from "./announce";
 import { S } from "./progress";
-import { startLetterReader, type LetterReader, type ReaderStatus } from "./camera/reader";
+import { describeError } from "./camera/problems";
+import type { LetterReader, ReaderStatus } from "./camera/reader";
 import type { Reading } from "./camera/smoothing";
 
 /* The test build keeps the pretend camera, so the rig is steady. Add ?camera=real there to try the real one. */
-export const REAL = import.meta.env.MODE !== "test" || new URLSearchParams(location.search).has("camera");
+export const REAL = import.meta.env.SSR || import.meta.env.MODE !== "test" || new URLSearchParams(location.search).has("camera");
 
 export type LiveState = "off" | "idle" | "loading" | "ready" | "blocked" | "none" | "failed";
 
@@ -122,11 +123,20 @@ function release() {
   reader = null;
 }
 
-function start() {
+async function start() {
   const { video, canvas } = ensureElements();
   const token = {};
   current = token;
-  reader = startLetterReader({
+  status(token, { state: "loading" });
+  let module: typeof import("./camera/reader");
+  try {
+    module = await import("./camera/reader");
+  } catch (error) {
+    return status(token, { state: "error", problem: "other", message: describeError(error) });
+  }
+  // The learner may have left or switched off while the reader downloaded.
+  if (current !== token) return;
+  reader = module.startLetterReader({
     video,
     canvas,
     signingHand: () => (S.left ? "left" : "right"),
@@ -177,14 +187,14 @@ export const pretending = (): Pretend => {
 export function turnOn() {
   wanted = true;
   if (!REAL) return pretendOn();
-  if (reader) return;
+  if (current) return;
   if (paused) return change({ state: "idle", message: "", hand: false, nohand: false, searching: false, picking: false });
-  start();
+  void start();
 }
 
 /** Stops the camera and lets go of it. Safe to call when it is already off. */
 export function turnOff() {
-  const wasOn = reader !== null || live.state === "idle";
+  const wasOn = current !== null || live.state === "idle";
   wanted = false;
   release();
   // The last frame would otherwise stay on screen as a frozen picture.
@@ -205,13 +215,13 @@ export function setPaused(value: boolean) {
   if (!REAL || value === paused) return;
   paused = value;
   if (value) {
-    if (!reader) return;
+    if (!current) return;
     release();
     canvas?.getContext("2d")?.clearRect(0, 0, canvas.width, canvas.height);
     change({ state: "idle", message: "", hand: false, nohand: false, searching: false, picking: false });
-  } else if (wanted && !reader) {
+  } else if (wanted && !current) {
     lastHandAt = performance.now();
-    start();
+    void start();
   }
 }
 
@@ -220,4 +230,4 @@ export function mount(slot: Element | null) {
   if (slot && canvas && canvas.parentElement !== slot) slot.append(canvas);
 }
 
-addEventListener("pagehide", turnOff);
+if (!import.meta.env.SSR) addEventListener("pagehide", turnOff);

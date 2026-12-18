@@ -40,8 +40,8 @@ export function theme() {
 
 /* Camera practice is for laptops and desktops at first launch. Ask about the pointer, not the width, so a zoomed-in laptop
    stays a laptop and a phone held sideways stays a phone. */
-export const phoneQuery = matchMedia("(any-pointer: fine)");
-export const phone = () => !phoneQuery.matches;
+export const phoneQuery = import.meta.env.SSR ? null : matchMedia("(any-pointer: fine)");
+export const phone = () => phoneQuery?.matches === false;
 
 /* The pretend buttons and the Mockup controls panel are test-only. They are for the rig ("test") and the owner's private
    build ("testing"). The public site has neither. */
