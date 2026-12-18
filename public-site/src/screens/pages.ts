@@ -14,7 +14,7 @@ export const privacy: Page = {
       <p class="lead">Knucklephabet has no accounts, no cookies, no ads and no analytics. It does not load anything from other websites.</p>
       <h2>Your camera</h2>
       <p>Your browser asks before the camera turns on. The picture is read on your device, by a hand tracker and a small letter model that run inside this page. No video, picture or reading is recorded or sent anywhere. The page also tells your browser not to let it make requests to other websites. You can also use the site without the camera.</p>
-      <p>The letter model never sees the picture itself, only <span class="nowrap"><button class="inline" data-do="shape-open">the shape of your hand</button>:</span> the positions of 21 points on your wrist, finger joints and fingertips.</p>
+      <p>The letter model never sees the picture itself, only <span class="nowrap">${import.meta.env.SSR ? "the shape of your hand" : '<button class="inline" data-do="shape-open">the shape of your hand</button>'}:</span> the positions of 21 points on your wrist, finger joints and fingertips.</p>
       <h2>What the site saves</h2>
       <p>Your name, the letters you have practised, your settings, and whether you have read the privacy notice are saved in this browser, in its local storage. This is how the site remembers you next time. It stays on your device and is not sent to anyone.</p>
       <h2>Erasing it</h2>
@@ -69,7 +69,7 @@ export const about: Page = {
     shell(
       "",
       `<div class="policy">
-      <h1>About</h1>
+      <h1>About Knucklephabet</h1>
       <p class="lead">Knucklephabet is a free practice tool for the ASL fingerspelling alphabet, made for complete beginners. You sign each letter to your webcam and the site tells you what it saw.</p>
       <h2>What it can and cannot do</h2>
       <p>It teaches the letters of the fingerspelling alphabet, one hand at a time. Fingerspelling is only a small part of ASL. ASL is a full language with its own grammar, and this site does not teach it. It is not a translator and it does not replace Deaf teachers.</p>
@@ -83,7 +83,7 @@ export const about: Page = {
       <h2>Learning more</h2>
       <p>The <a href="https://nad.org/?p=4375" target="_blank" rel="noopener noreferrer">National Association of the Deaf</a> suggests starting with a class, and practising with Deaf and hard-of-hearing people who know ASL. Classes are offered at community colleges, universities, libraries and other places. The NAD also explains <a href="https://nad.org/?p=4372" target="_blank" rel="noopener noreferrer">what American Sign Language is</a>. For a free chart of the alphabet, see the <a href="https://www.lifeprint.com/asl101/fingerspelling/" target="_blank" rel="noopener noreferrer">Lifeprint fingerspelling page</a> by Dr. Bill Vicars.</p>
       <h2>Privacy</h2>
-      <p>The camera picture is read on your device and never leaves it. There are no accounts, and your progress is saved in this browser only. The <a href="#/privacy">privacy page</a> has the details.</p>
+      <p>The camera picture is read on your device and never leaves it. There are no accounts, and your progress is saved in this browser only. The <a href="/privacy/">privacy page</a> has the details.</p>
       <h2>Credits</h2>
       <p>Knucklephabet builds on the work of others.</p>
       <ul>
@@ -94,7 +94,7 @@ export const about: Page = {
         <li>Thank you to the friends who recorded their hands for the letter model.</li>
       </ul>
       <h2>Who made it</h2>
-      <p>I built Knucklephabet on my own, as a student learning to build software and machine learning. I am <a href="https://github.com/shreyankarmacharya" target="_blank" rel="noopener noreferrer">shreyankarmacharya on GitHub</a>. The site has not yet been reviewed by an ASL teacher or a Deaf signer, so please tell your teacher if something here looks wrong.</p>
+      <p>I am Shreyan Karmacharya. I built Knucklephabet on my own, as a student learning to build software and machine learning. I am <a href="https://github.com/shreyankarmacharya" target="_blank" rel="noopener noreferrer">shreyankarmacharya on GitHub</a>. You can <a href="https://github.com/shreyankarmacharya/knucklephabet" target="_blank" rel="noopener noreferrer">read my code</a>. The site has not yet been reviewed by an ASL teacher or a Deaf signer, so please tell your teacher if something here looks wrong.</p>
       <h2>Contact</h2>
       <p>For questions or corrections, email <a href="mailto:shreyankarmacharya@gmail.com">shreyankarmacharya@gmail.com</a>. I am also looking for volunteers willing to record their hands to help improve the letter model, and for ASL teachers or Deaf signers who would be willing to review the site.</p>
     </div>`,

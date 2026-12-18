@@ -10,7 +10,7 @@ import type { LetterReader, ReaderStatus } from "./camera/reader";
 import type { Reading } from "./camera/smoothing";
 
 /* The test build keeps the pretend camera, so the rig is steady. Add ?camera=real there to try the real one. */
-export const REAL = import.meta.env.MODE !== "test" || new URLSearchParams(location.search).has("camera");
+export const REAL = import.meta.env.SSR || import.meta.env.MODE !== "test" || new URLSearchParams(location.search).has("camera");
 
 export type LiveState = "off" | "idle" | "loading" | "ready" | "blocked" | "none" | "failed";
 
@@ -230,4 +230,4 @@ export function mount(slot: Element | null) {
   if (slot && canvas && canvas.parentElement !== slot) slot.append(canvas);
 }
 
-addEventListener("pagehide", turnOff);
+if (!import.meta.env.SSR) addEventListener("pagehide", turnOff);

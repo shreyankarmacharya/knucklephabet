@@ -22,7 +22,7 @@ export const setAim = (selector: string) => {
   aim = selector;
 };
 const FOCUSABLE = "a[href], button, input, select, textarea, summary, [tabindex]";
-const route = () => location.hash.slice(2).split("/").filter(Boolean);
+const route = () => location.hash.startsWith("#/") ? location.hash.slice(2).split("/").filter(Boolean) : [location.pathname];
 
 /** Puts an address typed by hand right, instead of showing something else under it. For a page's prepare. */
 export function redirectTo(hash: string): false {
@@ -118,7 +118,7 @@ export function paint() {
   fresh = false;
   const view = moved ? "" : viewOf(app);
   const y = scrollY;
-  const screen = pages[page] ?? pages.home;
+  const screen = Object.hasOwn(pages, page) ? pages[page] : pages.home;
   let html: string;
   try {
     // A screen that redirects draws nothing: the move it makes draws the next one.
