@@ -1,0 +1,7 @@
+tests/a11y-rig/shots/
+tests/a11y-rig/*.json
+node_modules/
+dist/
+dist-test/
+dist-testing/
+dist-friends/

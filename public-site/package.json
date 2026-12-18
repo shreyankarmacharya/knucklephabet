@@ -1,0 +1,26 @@
+{
+  "name": "knucklephabet-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "preview": "vite preview",
+    "build": "tsc --noEmit && vite build",
+    "dev:testing": "vite --mode testing",
+    "build:testing": "tsc --noEmit && vite build --mode testing",
+    "build:test": "tsc --noEmit && vite build --mode test",
+    "build:friends": "tsc --noEmit && vite build --mode friends",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "rig": "npm run build:test && node tests/a11y-rig/all.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@mediapipe/tasks-vision": "1.3.0",
+    "onnxruntime-web": "1.31.1"
+  }
+}

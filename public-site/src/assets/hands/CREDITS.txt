@@ -1,0 +1,5 @@
+Hand drawings: WPClipart ASL letters (edited by Paul Sherman), from Wikimedia Commons
+(File:Sign_language_A.svg to Z). Tagged public domain; embedded metadata says CC0 1.0.
+They appear to be traced from the Gallaudet font by David Rakowski (1991); its readme
+is kept beside this file. Not checked by a fluent or Deaf signer. manifest.json lists sources.
+2026-12-15: A B D E F I L M N R S T U V W Y flipped left to right so every drawing matches the mirrored camera preview. C, K, O and X were later redrawn and 19 other letters revised (2026-12-15), so the set is no longer the unmodified WPClipart originals.

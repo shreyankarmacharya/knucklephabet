@@ -1,0 +1,73 @@
+item,letter,verdict,confidence,looks_like,reason
+item-101,r,correct,medium,r,Index and middle extended and crossed at the tips with ring and pinky folded under the thumb in all frames.
+item-102,a,borderline,medium,a,Fingers curled into a fist but the thumb sticks straight up and out well above the fist instead of resting at its side.
+item-103,m,correct,low,m,"Fingers folded down with the thumb tip near the ring and pinky in most frames, though in frame 2 it sits by the index."
+item-104,w,correct,high,w,"Index, middle and ring spread upward with the pinky held down by the thumb in all frames."
+item-105,x,borderline,medium,x,Index hooks only in frames 1 and 4 and is nearly straight like D in frames 2 and 3.
+item-106,w,correct,high,w,"Index, middle and ring spread upward with the pinky held down by the thumb in all frames."
+item-107,r,correct,high,r,Index and middle extended and crossed with the other fingers folded in all frames.
+item-108,v,correct,high,v,Index and middle spread in a V with ring and pinky held by the thumb in all frames.
+item-109,d,correct,medium,d,"Index up with the middle fingertip meeting the thumb and the others curled, slightly tilted in frame 4."
+item-110,v,correct,high,v,Index and middle spread wide with ring and pinky held by the thumb in all frames.
+item-111,c,borderline,medium,c,Curved C shape but the palm faces the observer instead of the side.
+item-112,i,borderline,medium,i,"Pinky up with the thumb across the fingers in frames 1 and 2, but the thumb swings out to the side in frames 3 and 4, closer to Y."
+item-113,v,correct,high,v,Index and middle spread in a V with ring and pinky held by the thumb in all frames.
+item-114,u,correct,high,u,Index and middle extended together with ring and pinky folded under the thumb in all frames.
+item-115,d,correct,medium,d,"Index up with the thumb meeting the curled fingers, though the hand tilts and tracking is rougher in frame 4."
+item-116,l,correct,high,l,"Index straight up and thumb out to the side forming an L, other fingers folded, in all frames."
+item-117,i,correct,medium,i,Pinky straight up with the other fingers curled and the thumb resting against the index side in all frames.
+item-118,f,correct,high,f,"Index and thumb tips meet in a circle with middle, ring and pinky extended in all frames."
+item-119,c,borderline,medium,c,Curved C shape but the palm faces the observer instead of the side.
+item-120,i,correct,medium,i,"Pinky up with the other fingers curled and thumb beside them, pinky partly bent in frame 3."
+item-121,p,correct,medium,p,"Hand points down with the index forward, the middle pointing down and the thumb between them, like K turned down."
+item-122,f,correct,medium,f,"Index and thumb tips meet with the other three fingers extended, though the pinky splays far out in frame 4."
+item-123,x,correct,medium,x,"Index clearly hooked with the other fingers curled from frame 2 on, after a straighter index in frame 1."
+item-124,b,borderline,medium,b,Four fingers extended together but the thumb is held up beside the hand instead of folded across the palm.
+item-125,s,borderline,low,s,"Closed fist but the thumb only reaches the index knuckle instead of crossing the front of the fingers, between S and A."
+item-126,k,borderline,medium,k,"Index up with thumb between, but the middle finger sticks out sideways almost horizontally instead of angling forward."
+item-127,o,borderline,medium,c,"Fingers curve forward but the thumb tip stays well below the fingertips in every frame, so the O is left open like a C."
+item-128,q,wrong,medium,p,"Index and middle both extended pointing down or sideways with the thumb at the middle tip, which reads as P rather than Q."
+item-129,r,wrong,medium,d,"Crossed fingers only in frame 1, side by side in frame 2, then only the index stays up in frames 3 and 4."
+item-130,p,correct,medium,p,"Index points out, middle points down, thumb between them, ring and pinky curled, consistent across frames."
+item-131,t,correct,medium,t,Fist with the thumb tip poking up between index and middle and the index bent over it.
+item-132,f,correct,high,f,"Index tip meets thumb tip with middle, ring and pinky extended and spread in three of four frames."
+item-133,x,correct,medium,x,Index raised and hooked with the other fingers curled in three of four frames.
+item-134,b,borderline,medium,b,Four fingers straight up together but the thumb is held up beside the palm instead of folded across it.
+item-135,s,correct,high,s,Tight fist with the thumb lying across the front of the curled fingers in all frames.
+item-136,n,borderline,low,t,"Index and middle fold down and ring and pinky curl, but the thumb tip sits by the index rather than between middle and ring."
+item-137,o,correct,medium,o,Fingertips curve down to meet the thumb tip in a closed round shape in most frames.
+item-138,y,correct,high,y,Thumb and pinky extended with the other three fingers curled in all frames.
+item-139,q,wrong,medium,p,"Points down but the middle finger is extended alongside the index to meet the thumb, which reads as P rather than Q."
+item-140,c,borderline,medium,c,"Curved fingers and thumb form a C, but the palm faces the observer and the thumb sits far below."
+item-141,k,correct,high,k,"Index up, middle angled out and forward, thumb up between them, ring and pinky curled."
+item-142,h,correct,medium,h,Index and middle extended horizontally side by side with ring and pinky curled and thumb tucked.
+item-143,u,correct,high,u,Index and middle straight up together with the thumb holding down ring and pinky.
+item-144,o,correct,high,o,All fingertips curve down to touch the thumb tip forming a closed O in every frame.
+item-145,n,correct,low,n,"Index and middle fold over with the thumb poking up between middle and ring, though tracking is noisy in frame 2."
+item-146,d,correct,high,d,Index straight up while the other fingertips touch the thumb tip in all frames.
+item-147,e,correct,high,e,All fingers bent down with tips resting near the thumb tucked across the palm.
+item-148,k,correct,high,k,"Index up, middle angled out, thumb between them at the middle base, ring and pinky curled."
+item-149,h,correct,high,h,Index and middle extended together pointing sideways with ring and pinky curled in all frames.
+item-150,q,correct,medium,q,Index and thumb point downward and toward the observer with the other fingers curled.
+item-151,g,borderline,medium,g,Index points sideways but the thumb angles well away from it like a sideways L and the other fingers are only partly curled.
+item-152,g,borderline,medium,g,Early frames show a loose curved hand and the index and thumb only point out together in later frames.
+item-153,n,correct,medium,n,Fingers folded down with the thumb tip poking up between the middle and ring fingers.
+item-154,a,borderline,medium,a,Fist is correct but the thumb is held straight up beside the fist in every frame.
+item-155,g,correct,medium,g,Index points sideways with the thumb roughly parallel below it and the other fingers curled.
+item-156,t,correct,medium,t,Curled fist with the thumb tip showing at the index finger where it tucks between index and middle.
+item-157,w,correct,high,w,"Index, middle and ring spread upward with the thumb holding the pinky down."
+item-158,b,borderline,medium,b,Four fingers extended together but the thumb stands up beside the index instead of folding across the palm.
+item-159,e,correct,high,e,Fingertips curled down to the knuckle line with the thumb tucked across beneath them.
+item-160,l,correct,high,l,Index straight up and thumb out to the side with the other fingers curled.
+item-161,e,correct,high,e,Fingers curled down with the thumb lying across below the fingertips.
+item-162,m,correct,medium,m,"Index, middle and ring fold over the thumb whose tip sits by the ring finger with the pinky curled lower."
+item-163,t,correct,medium,t,Curled fist with the thumb tip coming up between the index and middle fingers.
+item-164,y,correct,high,y,Pinky and thumb extended with the middle three fingers curled.
+item-165,y,correct,high,y,Pinky and thumb extended with the middle three fingers curled.
+item-166,h,borderline,medium,h,Index and middle extended together but they angle upward and end nearly vertical like U instead of staying sideways.
+item-167,l,correct,high,l,Index up and thumb out to the side with the other fingers curled.
+item-168,a,borderline,medium,a,Fist is correct but the thumb is held straight up beside the fist in most frames.
+item-169,m,correct,low,m,Three fingers fold over with the thumb tip near the ring finger in most frames though the hand is tilted and messy.
+item-170,u,correct,high,u,Index and middle straight up together with the thumb holding the ring and pinky down.
+item-171,p,borderline,medium,p,Index points out and middle points down in three frames but the thumb meets the index tip and the last frame turns upright like K.
+item-172,s,correct,medium,s,Fingers curled into a fist with the thumb across the front of the fingers above the fingertips.

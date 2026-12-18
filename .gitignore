@@ -1,0 +1,46 @@
+# Competition rule 7.B forbids redistributing the data, so no data, samples,
+# extracted arrays or plots of it may be committed.
+*.parquet
+*.pq
+*.npy
+*.npz
+*.arrow
+*.zip
+train.csv
+supplemental_metadata.csv
+data/
+
+# Trained checkpoints can hold data and are large
+*.pt
+checkpoints/
+
+# Secrets and OS files
+.env
+.env.*
+!.env.example
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+build/
+dist/
+*.egg-info/
+
+# Node
+node_modules/
+*.log
+
+# Our own hand recordings belong in ~/Datasets/own-recordings/, never in the repo
+recordings/
+own-recordings/
+p[0-9]*_letter_*.json
+p[0-9]*_word_*.json
+
+# Keys and certificates
+*.pem
+*.key
+.npmrc
+kaggle.json

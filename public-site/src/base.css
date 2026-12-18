@@ -1,0 +1,291 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+:root {
+  color-scheme: light dark;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.5;
+}
+h1,
+h2,
+h3,
+p,
+figure,
+ul,
+ol,
+dl,
+dd {
+  margin: 0;
+  padding: 0;
+}
+h1,
+h2,
+h3 {
+  line-height: 1.08;
+  text-wrap: balance;
+}
+p {
+  text-wrap: pretty;
+}
+ul,
+ol {
+  list-style: none;
+}
+a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+/* Headings and regions get focus only from script, to say where you are; they are not controls, so no ring. */
+[tabindex="-1"]:focus {
+  outline: none;
+}
+.vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip {
+  position: absolute;
+  left: 8px;
+  top: -80px;
+  background: var(--ink);
+  color: var(--bg);
+  padding: 8px 16px;
+  z-index: 9;
+}
+.skip:focus {
+  top: 8px;
+}
+.hand {
+  display: inline-block;
+  aspect-ratio: 3 / 4;
+  width: 120px;
+  background: currentColor;
+  mask: var(--h) center / contain no-repeat;
+  flex: none;
+}
+.left .hand:not(.missing, .fixed) {
+  transform: scaleX(-1);
+}
+.handed {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  min-height: 32px;
+}
+.hand.missing {
+  mask: none;
+  background: none;
+  border: 2px dashed currentColor;
+  display: grid;
+  place-items: center;
+  font-size: 40px;
+}
+/* High contrast mode replaces backgrounds with the page colour, which would paint the masked drawings invisible. */
+@media (forced-colors: active) {
+  .hand:not(.missing) {
+    forced-color-adjust: none;
+    background-color: CanvasText;
+  }
+}
+
+/* the camera */
+.mirror {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.mirror .view {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 16px;
+  padding: 16px;
+  background: var(--cam, light-dark(#22252a, #07080a));
+  color: #e9ebee;
+  text-align: center;
+}
+.mirror .sim {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.mirror .sim button {
+  border: 1px dashed #e9ebee99;
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 14px;
+  min-height: 40px;
+}
+.mirror .sim button:hover {
+  background: #ffffff1a;
+}
+/* The real camera. The picture fills the view and is mirrored like a mirror; the dashed test buttons only exist in the test and testing builds. */
+.live-video {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+.mirror.live .view {
+  place-content: end center;
+}
+.mirror .live-slot {
+  position: absolute;
+  inset: 0;
+  background: #000;
+}
+/* The whole picture, never cropped: the reader sees the whole frame, so the learner must too. */
+.mirror .live-slot canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform: scaleX(-1);
+}
+.mirror.live .sim {
+  z-index: 1;
+}
+.mirror.live .sim button {
+  background: #000b;
+  color: #e9ebee;
+}
+.mirror .cam-off,
+.mirror .cam-reset {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 2;
+  min-height: 32px;
+  padding: 4px 10px;
+  font-size: 14px;
+  border: 1px solid #e9ebee99;
+  border-radius: 6px;
+  background: #000b;
+  color: #e9ebee;
+}
+.mirror .cam-reset {
+  right: auto;
+  left: 8px;
+}
+/* The camera's picture is near black in both themes, so its controls take the light ring. */
+.mirror .view :focus-visible {
+  outline-color: #9db4ff;
+}
+.mirror .cam-off:hover,
+.mirror .cam-reset:hover {
+  background: #000;
+}
+.mirror.live .nohand {
+  position: absolute;
+  inset: 48px 8px auto 8px;
+  z-index: 1;
+  padding: 8px 12px;
+  background: #000c;
+  text-align: left;
+}
+.cam-chip {
+  min-height: 32px;
+  padding: 2px 12px;
+  font-size: 14px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+}
+.mirror .hold {
+  height: 8px;
+  background: var(--track);
+  overflow: hidden;
+}
+.mirror .hold i {
+  display: block;
+  height: 100%;
+  background: var(--go);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.mirror[data-state="holding"] .hold i {
+  animation: fill var(--ms) linear forwards;
+}
+.mirror[data-state="passed"] .hold i {
+  transform: none;
+}
+.mirror figcaption {
+  min-height: 24px;
+  margin-top: 8px;
+}
+@keyframes fill {
+  to {
+    transform: none;
+  }
+}
+
+.mock {
+  position: fixed;
+  right: 8px;
+  bottom: 8px;
+  z-index: 8;
+  font: 12px/1.4 ui-monospace, monospace;
+  background: light-dark(#fff, #1c1d20);
+  color: light-dark(#222, #eee);
+  border: 1px dashed light-dark(#888, #777);
+  border-radius: 6px;
+}
+.mock summary {
+  padding: 6px 10px;
+  cursor: pointer;
+}
+.mock button,
+.mock a {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 6px 10px;
+}
+@media print {
+  .mock {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition: none !important;
+  }
+  /* The hold bar carries information, so it keeps its real duration. */
+  .mirror[data-state="holding"] .hold i {
+    animation-duration: var(--ms) !important;
+  }
+}
