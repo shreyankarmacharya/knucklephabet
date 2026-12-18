@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /models/
+Disallow: /tracker/
 
 Sitemap: https://knucklephabet.vercel.app/sitemap.xml
