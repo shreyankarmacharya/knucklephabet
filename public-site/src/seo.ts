@@ -31,7 +31,7 @@ export function structuredData(page: PublicPage) {
     );
   }
   if (page.path === "/about/") {
-    graph.push({ "@type": "Person", ...author, name: "Shreyan Karmacharya", sameAs: github });
+    graph.push({ "@type": "Person", ...author, name: "shreyankarmacharya", sameAs: github });
   }
   if (page.letters) {
     graph.push({

@@ -94,7 +94,7 @@ export const about: Page = {
         <li>Thank you to the friends who recorded their hands for the letter model.</li>
       </ul>
       <h2>Who made it</h2>
-      <p>I am Shreyan Karmacharya. I built Knucklephabet on my own, as a student learning to build software and machine learning. I am <a href="https://github.com/shreyankarmacharya" target="_blank" rel="noopener noreferrer">shreyankarmacharya on GitHub</a>. You can <a href="https://github.com/shreyankarmacharya/knucklephabet" target="_blank" rel="noopener noreferrer">read my code</a>. The site has not yet been reviewed by an ASL teacher or a Deaf signer, so please tell your teacher if something here looks wrong.</p>
+      <p>I built Knucklephabet on my own, as a student learning to build software and machine learning. I am <a href="https://github.com/shreyankarmacharya" target="_blank" rel="noopener noreferrer">shreyankarmacharya on GitHub</a>. You can <a href="https://github.com/shreyankarmacharya/knucklephabet" target="_blank" rel="noopener noreferrer">read my code</a>. The site has not yet been reviewed by an ASL teacher or a Deaf signer, so please tell your teacher if something here looks wrong.</p>
       <h2>Contact</h2>
       <p>For questions or corrections, email <a href="mailto:shreyankarmacharya@gmail.com">shreyankarmacharya@gmail.com</a>. I am also looking for volunteers willing to record their hands to help improve the letter model, and for ASL teachers or Deaf signers who would be willing to review the site.</p>
     </div>`,
