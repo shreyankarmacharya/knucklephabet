@@ -892,7 +892,7 @@ main.lesson + footer { padding-top: 16px; }
 .mix-ups li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; }
 
 /* the chart to print, on the chart page */
-.printable { padding: 40px var(--pad) 0; display: grid; gap: 12px; justify-items: start; }
+.printable { display: grid; gap: 12px; justify-items: start; }
 .printable h2 { font-size: clamp(24px, 3vw, 34px); font-weight: 800; font-stretch: 118%; }
 .printable img {
   width: min(100%, 520px);
@@ -1050,8 +1050,8 @@ button.inline {
 .intro { max-width: 720px; }
 .first-about { max-width: 68ch; }
 .chart-link { padding: 0 var(--pad) 20px; }
-.guide .title, .guide .alike { padding: 0; }
-.guide .alike { margin-block: 12px; }
+.guide .title, .guide .alike, .guide .printable { padding: 0; }
+.guide .alike, .guide .printable { margin-block: 12px; }
 .guide .letters, .examples {
   display: grid;
   gap: 12px;
