@@ -888,6 +888,8 @@ main.lesson + footer { padding-top: 16px; }
   letter-spacing: 0.04em;
 }
 .alike a:hover { background: var(--ink); color: var(--bg); }
+.alike .mix-ups { display: grid; gap: 12px; }
+.mix-ups li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; }
 
 /* reduced motion: the colour does not rise, a bar shows how long to hold, and the colour arrives on a pass */
 @media (prefers-reduced-motion: reduce) {

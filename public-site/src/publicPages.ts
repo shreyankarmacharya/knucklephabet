@@ -13,24 +13,41 @@ export interface PublicPage extends Page {
   letters?: string;
 }
 
-function guide(letters: string, path: string, title: string, answer: string): PublicPage {
-  return { path, title, description: answer, letters, render: () => instruction(letters, title, answer) };
+/* One letter. The words people search with are "sign language", so the title, heading and first sentence all use them. */
+function letterGuide(l: string): PublicPage {
+  const moving = !!D.MOTION[l];
+  const sentence = `${U(l)} in American Sign Language (ASL): ${describe(l).replace(/^./, (c) => c.toLowerCase())}`;
+  const heading = `How to sign the letter ${U(l)} in sign language (ASL)`;
+  return {
+    path: letterPath(l),
+    title: `Letter ${U(l)} in sign language (ASL): ${moving ? "how to draw it" : "try it on your webcam"}`,
+    description: moving ? sentence : sentence + " Check yours with your webcam, free.",
+    letters: l,
+    render: () => instruction(l, heading, sentence),
+  };
+}
+
+function comparison({ letters, difference }: (typeof D.CONTRASTS)[number]): PublicPage {
+  const title = `${list(letters)} in ASL: how to tell them apart`;
+  return {
+    path: comparePath(letters), title, description: difference + " Compare the drawings side by side.", letters,
+    render: () => instruction(letters, title, difference),
+  };
 }
 
 export const publicPages: PublicPage[] = [
   {
-    path: "/", title: "Learn the ASL alphabet and spell your name",
+    path: "/", title: "Spell your name in ASL with free webcam practice",
     description: "Practise ASL fingerspelling for free. Type your name to see each handshape, then sign to your webcam for feedback. Your video stays on your device.",
     ...home,
   },
   {
-    path: "/alphabet/", title: "ASL alphabet chart with all 26 handshapes",
-    description: "See A to Z in American Sign Language. Choose a drawing for signing instructions, compare similar letters and learn how J and Z move.",
+    path: "/alphabet/", title: "American Sign Language (ASL) alphabet chart, printable",
+    description: "All 26 letters of the American Sign Language (ASL) alphabet, with a free printable chart. Choose a letter for signing instructions and see how J and Z move.",
     render: chart,
   },
-  ...ALL.map((l) => guide(l, letterPath(l), `How to sign the letter ${U(l)} in ASL`, describe(l))),
-  ...D.CONTRASTS.map(({ letters, difference }) =>
-    guide(letters, comparePath(letters), `How to tell ${list(letters)} apart in ASL`, difference)),
+  ...ALL.map(letterGuide),
+  ...D.CONTRASTS.map(comparison),
   {
     path: "/about/", title: "About Knucklephabet",
     description: "How Knucklephabet checks ASL fingerspelling, what it can miss, where the drawings and training data came from and how to send corrections.",

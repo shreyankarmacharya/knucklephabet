@@ -10,8 +10,47 @@ describe("public addresses", () => {
       const html = pageForPath(`/alphabet/${l}/`)?.render();
       expect(html).toContain(`href="#/letter/${l}">Practise ${l.toUpperCase()}</a>`);
       expect(html).toContain('Want the whole alphabet? <a href="/#/sign/0/0">Start learning</a>');
-      expect(html).toContain(D.HANDSHAPES[l] || D.MOTION[l]);
-      expect(html).toContain(`alt="ASL letter ${l.toUpperCase()}"`);
+      expect(html).toContain((D.HANDSHAPES[l] || D.MOTION[l]).slice(1));
+      expect(html).toContain(`alt="Hand signing the letter ${l.toUpperCase()} in American Sign Language (ASL)"`);
+    }
+  });
+
+  it("uses the words people search with on each letter's page", () => {
+    for (const l of ALL) {
+      const L = l.toUpperCase();
+      const page = pageForPath(`/alphabet/${l}/`);
+      const moving = !!D.MOTION[l];
+      const text = D.HANDSHAPES[l] || D.MOTION[l];
+      const sentence = `${L} in American Sign Language (ASL): ${text[0].toLowerCase()}${text.slice(1)}`;
+      expect(page?.title).toBe(`Letter ${L} in sign language (ASL): ${moving ? "how to draw it" : "try it on your webcam"}`);
+      expect(page?.description).toBe(moving ? sentence : `${sentence} Check yours with your webcam, free.`);
+      const html = page?.render();
+      expect(html).toContain(`<h1 class="title">How to sign the letter ${L} in sign language (ASL)</h1>`);
+      expect(html).toContain(`<p class="lead">${sentence}</p>`);
+      expect(html?.includes("Use a laptop or desktop for camera practice")).toBe(!moving);
+    }
+  });
+
+  it("lists every look-alike for a letter, and leaves the section out when there is none", () => {
+    for (const l of ALL) {
+      const html = pageForPath(`/alphabet/${l}/`)?.render() ?? "";
+      const misreads = Object.entries(D.MISREADS[l] || {});
+      const pairs = D.CONTRASTS.filter((c) => c.letters.includes(l));
+      expect(html.includes(`Easy to mix up with ${l.toUpperCase()}`)).toBe(misreads.length + pairs.length > 0);
+      for (const [other, difference] of misreads) {
+        expect(html).toContain(`<p>${difference}</p><a href="/alphabet/${other}/">See ${other.toUpperCase()}</a>`);
+      }
+      for (const { letters } of pairs) expect(html).toContain(`href="/compare/${letters}/"`);
+    }
+  });
+
+  it("names the letters in each comparison's title and heading", () => {
+    expect(pageForPath("/compare/gh/")?.title).toBe("G and H in ASL: how to tell them apart");
+    expect(pageForPath("/compare/ast/")?.title).toBe("A, S and T in ASL: how to tell them apart");
+    for (const { letters, difference } of D.CONTRASTS) {
+      const page = pageForPath(`/compare/${letters}/`);
+      expect(page?.render()).toContain(`<h1 class="title">${page?.title}</h1>`);
+      expect(page?.description).toBe(`${difference} Compare the drawings side by side.`);
     }
   });
 
