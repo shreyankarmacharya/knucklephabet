@@ -36,6 +36,7 @@ Run the scripts one after another, never several at once: in parallel they slow 
 | `camera.mjs` | The real camera path end to end with Chrome's fake camera: streams opened and closed, blocked and missing cameras, switching off. |
 | `qa-fixes.mjs` | Regression checks for bugs fixed after a QA pass. Each section names the behaviour it protects. |
 | `followup.mjs` | Regression checks for bugs fixed after a second QA pass. `node followup.mjs reminder` runs only the sections whose names contain that word. |
+| `privacy.mjs` | The first-visit privacy popup: when it opens, how it closes, that it stays closed, and that on a phone it waits for the laptop warning. |
 | `escape.mjs` | Text from outside the site (the saved name, the name box, the address, the camera's error message) never becomes HTML on any page. |
 | `keyboard.mjs` | Tab order on every scene, unreachable controls, missing or low-contrast focus rings. Writes `keyboard.json`. |
 | `audit.mjs` | Text contrast, tap-target sizes, headings, landmarks and copy rules on every scene. Writes `audit.json`. |

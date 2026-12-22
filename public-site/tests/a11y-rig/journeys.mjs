@@ -50,7 +50,9 @@ console.log("\n--- J5 signing-hand switch, spacing 'Got it', theme");
 await scene(s, "lesson-b");
 await tabTo("handed"); await s.key("Enter"); await sleep(120); await show("Signing hand toggled");
 await scene(s, "result-held");
-await tabTo("spacing-ok"); await s.key("Enter"); await sleep(120); await show("'Got it' pressed");
+// Enter only on the button itself: on any other control it would act on that one, and could leave the page.
+if (await tabTo("spacing-ok")) { await s.key("Enter"); await sleep(120); await show("'Got it' pressed"); }
+else console.log("'Got it' is not on this screen, so it was not pressed");
 
 console.log("\n--- J6 route change by keyboard");
 await scene(s, "back-home");

@@ -93,21 +93,7 @@ addEventListener("hashchange", () => {
 /* Another tab's change shows at once only where it cannot interrupt: the theme and the signing hand. */
 watchOtherTabs(theme);
 
-/* ---- The notices above the page ---- */
-/* The notice sits above the page, outside what is redrawn, so it stays put until it is dismissed. Nothing opens over the
-   lesson and focus is never moved to it, so it cannot get in the way of the camera or the buttons. */
-const privacyBar = document.getElementById("privacy-notice");
-if (privacyBar) privacyBar.hidden = !!S.privacySeen || entry?.path !== "/";
-
-function hideNotice() {
-  if (!privacyBar) return;
-  const hadFocus = privacyBar.contains(document.activeElement);
-  privacyBar.hidden = true;
-  // The button that had focus is gone, so focus goes to the page rather than back to the top of the document.
-  if (hadFocus) document.getElementById("main")?.focus({ preventScroll: true });
-  fit();
-}
-
+/* ---- The popups ---- */
 /* The phone warning is a real modal: the page behind it is inert, focus stays inside, and Escape closes it. */
 const phoneBar = document.getElementById("phone-notice") as HTMLDialogElement | null;
 function showPhoneNotice() {
@@ -119,6 +105,24 @@ phoneBar?.addEventListener("close", () => {
   document.getElementById("main")?.focus({ preventScroll: true });
 });
 if (phone()) showPhoneNotice();
+
+/* The privacy popup, shown until it has been closed once. */
+const privacyBox = document.getElementById("privacy-notice") as HTMLDialogElement | null;
+const rememberPrivacy = () =>
+  update((s) => {
+    s.privacySeen = true;
+  });
+function showPrivacyNotice() {
+  if (entry?.path === "/" && !S.privacySeen && privacyBox && !privacyBox.open) privacyBox.showModal();
+}
+// Escape closes it too, and counts as having seen it.
+privacyBox?.addEventListener("close", () => {
+  rememberPrivacy();
+  document.getElementById("main")?.focus({ preventScroll: true });
+});
+// One popup at a time: on a phone the laptop warning comes first.
+if (phoneBar?.open) phoneBar.addEventListener("close", showPrivacyNotice, { once: true });
+else showPrivacyNotice();
 
 addEventListener("resize", fit);
 phoneQuery?.addEventListener("change", () => {
@@ -221,10 +225,9 @@ const ACTIONS: Record<string, Action> = {
   "shape-open": (_, button) => openShape(button),
   "shape-back": backToReading,
   "privacy-ok": () => {
-    update((s) => {
-      s.privacySeen = true;
-    });
-    hideNotice();
+    // Saved here as well as on close, because "Read the details" leaves the page straight away.
+    rememberPrivacy();
+    privacyBox?.close();
   },
   "phone-ok": () => phoneBar?.close(),
   // Changing hands redraws nothing: what the learner typed, opened or was told on this screen stays as it was.

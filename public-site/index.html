@@ -27,13 +27,15 @@
   <p>On this phone you can still look through the hands and send a friend their name.</p>
   <button class="btn" data-do="phone-ok">Continue on this phone</button>
 </dialog>
-<section id="privacy-notice" class="note" aria-label="Privacy" hidden>
-  <p><b>Privacy.</b> Your camera picture is read in this browser. It is never recorded or sent anywhere. Your name and progress are saved in this browser only. Like any website, the company that hosts this site can see your IP address.</p>
-  <a class="btn line" href="/privacy/" data-do="privacy-ok">Read the details</a>
+<dialog id="privacy-notice" aria-labelledby="privacy-title">
+  <h2 id="privacy-title">Your privacy</h2>
+  <p>Your camera picture is read in this browser. It is never recorded or sent anywhere.</p>
+  <p>Your name and progress are saved in this browser only. Like any website, the company that hosts this site can see your IP address.</p>
   <button class="btn" data-do="privacy-ok">Got it</button>
-</section>
+  <a class="btn line" href="/privacy/" data-do="privacy-ok">Read the details</a>
+</dialog>
 <noscript>
-  <style>.handed, .name-start :is(input, #line, #strip, .actions), .shape button, a[href*="#/"], #privacy-notice { display: none; }</style>
+  <style>.handed, .name-start :is(input, #line, #strip, .actions), .shape button, a[href*="#/"] { display: none; }</style>
   <p class="fine">Name and camera practice need JavaScript. You can still <a href="/alphabet/">browse all 26 ASL letters</a>.</p>
 </noscript>
 <div id="app"></div>
