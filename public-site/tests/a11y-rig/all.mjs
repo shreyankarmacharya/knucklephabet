@@ -5,7 +5,7 @@ import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 const here = fileURLToPath(new URL(".", import.meta.url));
-const scripts = ["smoke", "journeys", "shape", "fit", "camera", "qa-fixes", "followup", "escape", "privacy"];
+const scripts = ["smoke", "journeys", "shape", "fit", "camera", "qa-fixes", "followup", "escape", "privacy", "letter"];
 const failed = [];
 for (const name of scripts) {
   const started = Date.now();

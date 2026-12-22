@@ -40,6 +40,12 @@ export interface Quiz {
 export const HOLD: Record<Target["mode"], number> = { study: LEARN_HOLD_MS, quiz: QUIZ_HOLD_MS };
 export const T: Target = { letter: null, mode: "study", state: "idle", read: null, misses: 0, timer: 0, key: "", peek: false, missed: false, by: null };
 
+/* The letter the camera passed last, until the hand is seen to leave it (camera/attempt.ts). */
+export let stillUp: string | null = null;
+export const setStillUp = (letter: string | null) => {
+  stillUp = letter;
+};
+
 /** Announces what the checking saw, for screen readers. */
 export const say = announcer("say");
 
@@ -99,7 +105,8 @@ export function misread(seen?: string) {
     T.misses++;
     T.state = T.misses >= 2 ? "stuck" : "missed";
     T.read = other;
-    say(T.state === "stuck" ? "Compare the shapes, then decide" : "No match yet. Try again or skip");
+    // A letter practised on its own has nothing to skip to.
+    say(T.state === "stuck" ? "Compare the shapes, then decide" : Q?.key.startsWith("letter:") ? "No match yet. Try again" : "No match yet. Try again or skip");
   }
   paint();
 }
@@ -125,6 +132,7 @@ export function selfCheck() {
 export function caption(): string {
   const letter = T.letter ?? "";
   const hidden = T.mode === "quiz";
+  if (T.state === "idle" && letter && stillUp === letter) return `Lower your hand, then sign ${U(letter)} again`;
   return T.state === "passed"
     ? `The tool read <b>${U(letter)}</b>`
     : T.state === "stuck" || T.state === "missed"

@@ -10,6 +10,7 @@
     "build:testing": "tsc --noEmit && vite build --mode testing",
     "build:test": "tsc --noEmit && vite build --mode test",
     "build:friends": "tsc --noEmit && vite build --mode friends",
+    "images": "node images.mjs",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "rig": "npm run build:test && node tests/a11y-rig/all.mjs"

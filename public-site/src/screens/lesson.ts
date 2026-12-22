@@ -54,19 +54,20 @@ export function setupPage() {
 
 interface Side {
   l: string;
-  moving: boolean;
   passed: boolean;
-  href: string;
-  label: string;
+  /** For a letter drawn in the air, what stands where the camera would be. Empty for a still letter. */
+  moving: string;
+  /** The ways on from here. */
+  ways: string;
   /** The camera checks this letter here: not a phone, and not a letter drawn in the air. */
   checking: boolean;
 }
 
 /* The dark side of a letter page: the camera, or why there is none, plus the ways forward. */
-function youHtml({ l, moving, passed, href, label, checking }: Side) {
+export function youHtml({ l, passed, moving, ways, checking }: Side) {
   const noCam = screen.camOff;
   const camera = moving
-    ? `<div class="moving"><p>${known(l) ? `You marked ${U(l)} yourself. The camera can't check a moving letter.` : "A moving letter. The camera can't check it, so you do."}</p><button class="btn" data-do="motion" data-arg="${l}" data-k="motion">${known(l) ? "Marked" : "I can draw it"}</button></div>`
+    ? `<div class="moving">${moving}</div>`
     : phone()
       ? laptopNote()
       : noCam
@@ -76,7 +77,7 @@ function youHtml({ l, moving, passed, href, label, checking }: Side) {
   return `${camera}
     ${checking && T.missed && !noCam && !unavailable() ? hintHtml(l) : ""}
     ${selfBtn}
-    <a class="btn ${passed || moving ? "" : "line"}" href="${href}" data-k="next">${label}</a>`;
+    ${ways}`;
 }
 
 /* ---- A letter: drawing and words on the left, camera on the right ---- */
@@ -106,6 +107,10 @@ export const lesson: Page = {
     const label = !last ? "Next: " + U(letters[at + 1]) : moving && !isName ? "Done" : phone() ? "Finish" : "Now without looking";
     const rival = rivalOf(l);
     const pair = pairFor(l);
+    const movingBox = moving
+      ? `<p>${known(l) ? `You marked ${U(l)} yourself. The camera can't check a moving letter.` : "A moving letter. The camera can't check it, so you do."}</p><button class="btn" data-do="motion" data-arg="${l}" data-k="motion">${known(l) ? "Marked" : "I can draw it"}</button>`
+      : "";
+    const ways = `<a class="btn ${passed || moving ? "" : "line"}" href="${href}" data-k="next">${label}</a>`;
     return shell(
       "",
       `${strip(isName ? "Your word" : "Lesson letters", letters, at, (k) => `#/sign/${set}/${k}`, (x) => colourAt(set, x))}
@@ -124,7 +129,7 @@ export const lesson: Page = {
           ${checking && hard(l) && !screen.camOff && !passed ? `<p class="mixed">The camera often struggles with ${U(l)}, so you are the judge. If your hand matches the drawing, mark it yourself.</p>` : ""}
         </div>
       </div>
-      <div class="you">${youHtml({ l, moving, passed, href, label, checking })}</div>
+      <div class="you">${youHtml({ l, passed, checking, moving: movingBox, ways })}</div>
     </div>`,
       "lesson",
       true,
@@ -154,6 +159,7 @@ export const compare: Page = {
     const last = at + 1 === letters.length;
     const href = last ? "#/course" : `#/compare/${pair}/${at + 1}`;
     const label = last ? "Done" : "Now sign " + U(letters[at + 1]);
+    const ways = `<a class="btn ${passed ? "" : "line"}" href="${href}" data-k="next">${label}</a>`;
     return shell(
       "",
       `${strip("Look-alikes", letters, at, (k) => `#/compare/${pair}/${k}`, colourOf)}
@@ -163,7 +169,7 @@ export const compare: Page = {
         <div class="hands" style="--n:${letters.length}">${letters.map((x, k) => `<figure ${k === at ? 'data-now="1"' : ""}>${hand(x, "big")}<figcaption>${U(x)}${k === at ? '<span class="vh">, the one to sign now</span>' : ""}</figcaption></figure>`).join("")}</div>
         <div class="say"><p class="desc">${c.difference}</p></div>
       </div>
-      <div class="you">${youHtml({ l, moving: false, passed, href, label, checking })}</div>
+      <div class="you">${youHtml({ l, passed, checking, moving: "", ways })}</div>
     </div>`,
       "lesson compare",
       true,

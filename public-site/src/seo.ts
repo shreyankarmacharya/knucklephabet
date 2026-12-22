@@ -6,6 +6,10 @@ const site = { "@id": origin + "/#website" };
 const app = { "@id": origin + "/#app" };
 const author = { "@id": origin + "/about/#author" };
 const github = "https://github.com/shreyankarmacharya";
+const shareImage = {
+  path: "/og.png", width: 1200, height: 630,
+  alt: "The Knucklephabet logo, a fist signing the letter A on an orange tile, beside the name Knucklephabet and the line Learn the ASL alphabet with your own hands.",
+};
 
 export function structuredData(page: PublicPage) {
   const url = origin + page.path;
@@ -18,6 +22,12 @@ export function structuredData(page: PublicPage) {
     ...(page.path === "/" && { mainEntity: app }),
     ...(page.path === "/about/" && { author, about: app }),
     ...(page.letters && { breadcrumb: { "@id": url + "#breadcrumb" } }),
+    ...(page.picture && {
+      primaryImageOfPage: {
+        "@type": "ImageObject", url: origin + page.picture.path,
+        width: page.picture.width, height: page.picture.height, caption: page.picture.alt,
+      },
+    }),
   }];
   if (page.path === "/") {
     graph.push(
@@ -50,23 +60,32 @@ export function metadata(page: PublicPage) {
   const title = esc(pageTitle(page));
   const description = esc(page.description);
   const url = origin + page.path;
+  const picture = page.picture ?? shareImage;
+  const image = origin + picture.path;
+  const alt = esc(picture.alt);
   const json = JSON.stringify(structuredData(page)).replaceAll("<", "\\u003c");
   return `<title>${title}</title>
 <link rel="canonical" href="${url}">
 <meta name="description" content="${description}">
+<meta name="robots" content="max-image-preview:large">
 <meta property="og:url" content="${url}">
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${description}">
+<meta property="og:image" content="${image}">
+<meta property="og:image:width" content="${picture.width}">
+<meta property="og:image:height" content="${picture.height}">
+<meta property="og:image:alt" content="${alt}">
 <meta name="twitter:title" content="${title}">
 <meta name="twitter:description" content="${description}">
-<meta name="twitter:image" content="${origin}/og.png">
+<meta name="twitter:image" content="${image}">
+<meta name="twitter:image:alt" content="${alt}">
 <script type="application/ld+json">${json}</script>`;
 }
 
-// Change a date only for a substantial revision to the published page.
+// Change a page's date (publicPages.ts) only for a substantial revision to the published page.
 export function sitemap() {
-  const urls = publicPages.map(({ path }) =>
-    `  <url><loc>${origin}${path}</loc><lastmod>2026-12-18</lastmod></url>`);
+  const urls = publicPages.map(({ path, modified }) =>
+    `  <url><loc>${origin}${path}</loc><lastmod>${modified}</lastmod></url>`);
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.join("\n")}

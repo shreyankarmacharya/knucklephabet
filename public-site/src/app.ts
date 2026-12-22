@@ -11,6 +11,7 @@ import { CAMERA_ACTIONS, onReading, pretendControl, waitingOn, watchCamera } fro
 import { chooseName, fit, pick, setLetters } from "./screens/common";
 import { watchForms } from "./screens/forms";
 import { course, hi, home, me, name, spell } from "./screens/home";
+import { letterPractice } from "./screens/letter";
 import { compare, lesson } from "./screens/lesson";
 import { about, backToReading, openShape, privacy } from "./screens/pages";
 import { test, warm } from "./screens/quiz";
@@ -19,7 +20,7 @@ import { copy, empty, type Saved } from "./store";
 import { byId, hard, phone, phoneQuery, theme, TOOLS, U } from "./view";
 
 const entry = pageForPath(location.pathname);
-const PAGES = { [location.pathname]: entry ?? home, home, name, course, sign: lesson, compare, test, warm, me, spell, hi, privacy, about };
+const PAGES = { [location.pathname]: entry ?? home, home, name, course, sign: lesson, compare, letter: letterPractice, test, warm, me, spell, hi, privacy, about };
 
 /* Each page names itself, for the tab, the history and screen readers. */
 function pageTitle(page: string, rest: string[]) {
@@ -27,7 +28,9 @@ function pageTitle(page: string, rest: string[]) {
   const quizzing = (page === "test" || page === "warm") && Q?.order[Q.i] && document.querySelector(".quiz");
   const shown = page === "sign" ? setLetters(rest[0] ?? "0") : [];
   const letter = shown.length ? shown[pick(rest[1] ?? "0", shown.length)] : "";
+  const one = U(rest[0] ?? "");
   const names: Record<string, string> = {
+    letter: rest[1] === "recall" ? `Sign ${one} without looking` : `Letter ${one}`,
     sign: letter ? `Letter ${U(letter)}` : "Lesson",
     compare: [...(rest[0] || "")].map(U).join(" or ") || "Look-alikes",
     name: "Spell a name",

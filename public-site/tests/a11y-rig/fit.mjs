@@ -4,7 +4,7 @@ import { launch, sleep } from "./lib.mjs";
 const s = await launch();
 const run = (expression) => s.run(expression);
 
-const sizes = [[1280, 690], [1440, 780], [1470, 830], [390, 844]];
+const sizes = [[1280, 690], [1280, 720], [1440, 780], [1470, 830], [390, 844]];
 const bad = []; let checked = 0;
 for (const [w, h] of sizes) {
   await s.view(w, h, 1, w < 500);
@@ -16,6 +16,7 @@ for (const [w, h] of sizes) {
     D.LESSONS.forEach((set, i) => [...set].forEach((l, k) => { r.push("#/sign/" + i + "/" + k); }));
     D.LESSONS.forEach((set, i) => r.push("#/test/" + i));
     D.CONTRASTS.forEach((c) => { for (let k = 0; k < c.letters.length; k++) r.push("#/compare/" + c.letters + "/" + k); });
+    "abcdefghijklmnopqrstuvwxyz".split("").forEach((l) => r.push("#/letter/" + l, "#/letter/" + l + "/recall"));
     r.push("#/", "#/course", "#/me");
     return r; })()`);
   for (const route of routes) {
@@ -24,6 +25,15 @@ for (const [w, h] of sizes) {
     const m = await run(`({ shown: location.hash, sh: Math.ceil(document.querySelector('main').getBoundingClientRect().bottom), sw: document.documentElement.scrollWidth, ih: innerHeight, iw: innerWidth })`);
     checked++;
     if (m.sw > m.iw + 1 || (w >= 1000 && m.sh > m.ih + 1 && !['#/course','#/','#/me'].includes(m.shown))) bad.push(`${w}x${h} ${route} height ${m.sh}/${m.ih} width ${m.sw}/${m.iw}`);
+    // A letter practised alone is checked again once passed, when both ways to go again are on screen.
+    if (w >= 1000 && route.startsWith("#/letter/")) {
+      // Set directly: waiting out a real hold on every letter at every size would add minutes.
+      await run(`(() => { T.state = "passed"; paint(); return true; })()`);
+      await sleep(60);
+      const p = await run(`({ state: T.state, sh: Math.ceil(document.querySelector('main').getBoundingClientRect().bottom), ih: innerHeight })`);
+      checked++;
+      if (p.state !== "passed" || p.sh > p.ih + 1) bad.push(`${w}x${h} ${route} passed: ${p.state}, height ${p.sh}/${p.ih}`);
+    }
   }
 }
 console.log(`checked ${checked} screens`);

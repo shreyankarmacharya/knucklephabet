@@ -470,6 +470,17 @@ h1.plain {
 .laptop-note { border: 1.5px dashed #f4f2efaa; border-radius: 8px; }
 main.lesson + footer { padding-top: 16px; }
 
+/* one letter on its own */
+.crumb { font-size: 15px; padding-inline: var(--pad); }
+.crumb a,
+.whole a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.whole { font-size: 15px; }
+.whole a { padding-inline: 4px; }
+
 /* quiz: the colour rises while you hold */
 .quiz-page .quiz { flex: 1 1 auto; }
 .quiz {
@@ -636,6 +647,28 @@ main.lesson + footer { padding-top: 16px; }
 }
 .two figcaption { font-size: 15px; }
 .two figcaption .palm { display: block; margin-top: 4px; }
+
+/* A letter on its own has a way back above it and a line below, which the camera picture makes room for. */
+.quiz.alone { gap: 6px; }
+.quiz.alone .crumb {
+  background: var(--bg);
+  color: var(--ink);
+  border-radius: 40px;
+}
+.quiz.alone > h1 { font-size: clamp(80px, 15svh, 220px); }
+/* On the passed colour the second choice keeps no fill of its own, so it never looks like the first, in either theme. */
+.quiz.alone[data-state="passed"] .btn.line {
+  background: none;
+  border-color: var(--on);
+  color: var(--on);
+}
+.quiz.alone .mirror { width: min(100%, 560px, max(300px, calc((100svh - 510px) * 4 / 3))); }
+.quiz.alone .whole {
+  background: var(--bg);
+  color: var(--ink);
+  padding-inline: 14px;
+  border-radius: 40px;
+}
 
 /* results */
 .done h1,
@@ -855,6 +888,19 @@ main.lesson + footer { padding-top: 16px; }
   letter-spacing: 0.04em;
 }
 .alike a:hover { background: var(--ink); color: var(--bg); }
+.alike .mix-ups { display: grid; gap: 12px; }
+.mix-ups li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; }
+
+/* the chart to print, on the chart page */
+.printable { display: grid; gap: 12px; justify-items: start; }
+.printable h2 { font-size: clamp(24px, 3vw, 34px); font-weight: 800; font-stretch: 118%; }
+.printable img {
+  width: min(100%, 520px);
+  height: auto;
+  /* The chart is drawn for paper, so it stays a white sheet in the dark theme. */
+  background: #fff;
+  border: 1px solid var(--sub);
+}
 
 /* reduced motion: the colour does not rise, a bar shows how long to hold, and the colour arrives on a pass */
 @media (prefers-reduced-motion: reduce) {
@@ -878,7 +924,8 @@ main.lesson + footer { padding-top: 16px; }
   .you .mirror .view { flex: none; aspect-ratio: 4 / 3; }
   .abc { grid-template-columns: repeat(5, 1fr); }
   .top nav a { padding: 8px 10px; }
-  .quiz .mirror { width: 100%; }
+  .quiz .mirror,
+  .quiz.alone .mirror { width: 100%; }
   .two .hand.big { height: 160px; }
   .why li { grid-template-columns: 1fr; gap: 2px; }
   .hands .hand.big { height: 140px; }
@@ -1003,8 +1050,8 @@ button.inline {
 .intro { max-width: 720px; }
 .first-about { max-width: 68ch; }
 .chart-link { padding: 0 var(--pad) 20px; }
-.guide .title, .guide .alike { padding: 0; }
-.guide .alike { margin-block: 12px; }
+.guide .title, .guide .alike, .guide .printable { padding: 0; }
+.guide .alike, .guide .printable { margin-block: 12px; }
 .guide .letters, .examples {
   display: grid;
   gap: 12px;
