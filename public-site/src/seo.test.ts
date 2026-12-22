@@ -76,12 +76,15 @@ describe("public addresses", () => {
     }
   });
 
-  it("has a single sitemap entry per public URL and a stable revision date", () => {
+  it("has a single sitemap entry per public URL and dates only the revised pages anew", () => {
     const xml = sitemap();
     const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
     expect(urls).toEqual(publicPages.map(({ path }) => origin + path));
     expect(new Set(urls).size).toBe(4 + ALL.length + D.CONTRASTS.length);
-    expect(xml.match(/<lastmod>\d{4}-\d\d-\d\d<\/lastmod>/g)).toHaveLength(urls.length);
+    const dates = Object.fromEntries([...xml.matchAll(/<loc>([^<]+)<\/loc><lastmod>([^<]+)<\/lastmod>/g)].map((m) => [m[1], m[2]]));
+    for (const { path } of publicPages) {
+      expect(dates[origin + path]).toBe(path === "/about/" || path === "/privacy/" ? "2026-12-18" : "2026-12-22");
+    }
     expect(xml).not.toContain("#");
   });
 });
@@ -101,6 +104,34 @@ describe("static HTML", () => {
     expect(new Set(publicPages.map((p) => p.description)).size).toBe(pages.length);
     expect(pages[0].html).toContain('name="word" disabled');
     expect(() => renderPages("<html></html>")).toThrow();
+  });
+
+  it("gives each letter and the chart a picture of their own, and every page exactly one set of image tags", () => {
+    const files = Object.keys(import.meta.glob("../public/**/*.{png,pdf}")).map((file) => file.replace("../public", ""));
+    type Sized = [path: string, width: number, height: number];
+    const own = new Map<string, Sized>([["/alphabet/", ["/images/asl-alphabet-chart.png", 1700, 2200]]]);
+    for (const l of ALL) own.set(`/alphabet/${l}/`, [`/images/asl-letter-${l}.png`, 1200, 900]);
+    for (const page of publicPages) {
+      const [path, width, height] = own.get(page.path) ?? ["/og.png", 1200, 630];
+      const head = metadata(page);
+      for (const tag of ['property="og:image"', 'property="og:image:width"', 'property="og:image:height"', 'property="og:image:alt"', 'name="twitter:image"', 'name="robots"']) {
+        expect(head.split(tag)).toHaveLength(2);
+      }
+      expect(files).toContain(path);
+      expect(head).toContain(`property="og:image" content="${origin}${path}"`);
+      expect(head).toContain(`name="twitter:image" content="${origin}${path}"`);
+      expect(head).toContain(`property="og:image:width" content="${width}"`);
+      expect(head).toContain(`property="og:image:height" content="${height}"`);
+      expect(head).toContain('name="robots" content="max-image-preview:large"');
+      const image = structuredData(page)["@graph"][0].primaryImageOfPage;
+      if (own.has(page.path)) expect(image).toMatchObject({ "@type": "ImageObject", url: origin + path, width, height, caption: page.picture?.alt });
+      else expect(image).toBeUndefined();
+    }
+    const chartPage = pageForPath("/alphabet/")?.render();
+    expect(chartPage).toContain("Printable chart");
+    expect(chartPage).toContain('<img src="/images/asl-alphabet-chart.png"');
+    expect(chartPage).toContain('href="/images/asl-alphabet-chart.pdf"');
+    expect(files).toContain("/images/asl-alphabet-chart.pdf");
   });
 
   it("escapes HTML and prevents an embedded end tag from closing the JSON script", () => {

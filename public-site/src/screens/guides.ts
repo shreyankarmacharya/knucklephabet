@@ -24,6 +24,29 @@ function mixUps(l: string) {
     ${links}</section>`;
 }
 
+/* The pictures images.mjs writes, shared with search results and social posts. */
+export interface Picture {
+  path: string;
+  width: number;
+  height: number;
+  alt: string;
+}
+export const letterPicture = (l: string): Picture => ({
+  path: `/images/asl-letter-${l}.png`, width: 1200, height: 900,
+  alt: `Hand signing the letter ${U(l)} in American Sign Language (ASL), beside a capital ${U(l)}`,
+});
+export const CHART: Picture = {
+  path: "/images/asl-alphabet-chart.png", width: 1700, height: 2200,
+  alt: "American Sign Language (ASL) alphabet chart with a hand drawing of each of the 26 letters, A to Z",
+};
+const CHART_PDF = "/images/asl-alphabet-chart.pdf";
+
+const printable = () => `<section class="printable" aria-labelledby="print-h"><h2 id="print-h">Printable chart</h2>
+    <p>All 26 letters on one US Letter page, free to print.</p>
+    <div class="actions flush"><a class="btn" href="${CHART_PDF}">Open the PDF</a><a class="btn line" href="${CHART.path}">Open the image</a></div>
+    <img src="${CHART.path}" alt="${CHART.alt}" width="${CHART.width}" height="${CHART.height}" loading="lazy">
+  </section>`;
+
 /* The way into the whole alphabet from a single letter. A full address, as it is also used on the letters' own pages. */
 export function learnLine() {
   const i = nextLesson();
@@ -44,6 +67,7 @@ export function chart() {
     <p class="lead">Fingerspelling means spelling a word one letter at a time with your hand. The American Sign Language (ASL) alphabet has 26 letters. Hold 24 still and draw J and Z in the air.</p>
     <p>Choose a letter to see how to sign it. <a href="/#/course">Practise in lesson order</a></p>
     <ol class="letters">${ALL.map((l) => `<li>${drawing(l)}</li>`).join("")}</ol>
+    ${printable()}
     ${comparisons()}`, "guide");
 }
 

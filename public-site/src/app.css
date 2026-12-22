@@ -891,6 +891,17 @@ main.lesson + footer { padding-top: 16px; }
 .alike .mix-ups { display: grid; gap: 12px; }
 .mix-ups li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; }
 
+/* the chart to print, on the chart page */
+.printable { padding: 40px var(--pad) 0; display: grid; gap: 12px; justify-items: start; }
+.printable h2 { font-size: clamp(24px, 3vw, 34px); font-weight: 800; font-stretch: 118%; }
+.printable img {
+  width: min(100%, 520px);
+  height: auto;
+  /* The chart is drawn for paper, so it stays a white sheet in the dark theme. */
+  background: #fff;
+  border: 1px solid var(--sub);
+}
+
 /* reduced motion: the colour does not rise, a bar shows how long to hold, and the colour arrives on a pass */
 @media (prefers-reduced-motion: reduce) {
   .quiz[data-state="holding"] .flood { animation: none; transform: scaleY(0); }
