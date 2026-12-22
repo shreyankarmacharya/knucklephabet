@@ -41,7 +41,12 @@ export function serve() {
 }
 export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-export async function launch({ args = [] } = {}) {
+/* The first-visit privacy popup covers the page, so it is kept from opening unless a script asks for it with
+   \`privacy: true\`. Nothing is saved, so the visitor is still new. privacy.mjs checks the popup itself. */
+const NO_PRIVACY_POPUP = `const showModal = HTMLDialogElement.prototype.showModal;
+  HTMLDialogElement.prototype.showModal = function () { if (this.id !== "privacy-notice") showModal.call(this); };`;
+
+export async function launch({ args = [], privacy = false } = {}) {
   const site = await serve();
   const profile = mkdtempSync(join(tmpdir(), "ft-dc-"));
   const chrome = spawn(process.env.CHROME_PATH ?? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
@@ -62,11 +67,11 @@ export async function launch({ args = [] } = {}) {
     site.close();
     throw new Error("Chrome did not open a test tab");
   }
-  const s = await connect(target.webSocketDebuggerUrl, site);
+  const s = await connect(target.webSocketDebuggerUrl, site, privacy);
   // Another tab in the same browser and profile, so it shares the page's saved progress, as a learner's second tab does.
   s.tab = async () => {
     const t = await (await fetch(`http://127.0.0.1:${port}/json/new?about:blank`, { method: "PUT" })).json();
-    const other = await connect(t.webSocketDebuggerUrl, site);
+    const other = await connect(t.webSocketDebuggerUrl, site, privacy);
     other.close = () => { try { other.ws.close(); } catch {} fetch(`http://127.0.0.1:${port}/json/close/${t.id}`).catch(() => {}); };
     return other;
   };
@@ -80,7 +85,7 @@ export async function launch({ args = [] } = {}) {
   return s;
 }
 
-async function connect(wsUrl, site) {
+async function connect(wsUrl, site, privacy) {
   const ws = new WebSocket(wsUrl);
   await new Promise((r) => (ws.onopen = r));
   let id = 0; const waiting = new Map(); const errors = []; const listeners = new Map();
@@ -94,6 +99,7 @@ async function connect(wsUrl, site) {
   const send = (method, params = {}) => new Promise((res) => { const n = ++id; waiting.set(n, res); ws.send(JSON.stringify({ id: n, method, params })); });
   await send("Runtime.enable"); await send("Page.enable"); await send("Accessibility.enable");
   await send("Emulation.setFocusEmulationEnabled", { enabled: true });
+  if (!privacy) await send("Page.addScriptToEvaluateOnNewDocument", { source: NO_PRIVACY_POPUP });
   const s = {
     send, errors, ws, url: site.url,
     // Calls fn for each protocol event of this name, such as "Network.requestWillBeSent".

@@ -80,7 +80,6 @@ export function renderPages(template: string) {
   return publicPages.map((page) => {
     if (page.prepare && !page.prepare()) throw new Error("Unexpected redirect on " + page.path);
     let html = template.replace(head, () => metadata(page)).replace(root, () => `<div id="app">${page.render()}</div>`);
-    if (page.path === "/") html = html.replace('aria-label="Privacy" hidden', 'aria-label="Privacy"');
     return { path: page.path, html };
   });
 }

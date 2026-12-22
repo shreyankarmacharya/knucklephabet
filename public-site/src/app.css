@@ -895,7 +895,7 @@ main.lesson + footer { padding-top: 16px; }
 }
 
 /* phone and privacy notices, privacy page */
-:is(#phone-notice, #friends-note) {
+:is(#phone-notice, #privacy-notice, #friends-note) {
   box-sizing: border-box;
   width: min(420px, calc(100% - 32px));
   padding: 28px 24px 24px;
@@ -904,12 +904,10 @@ main.lesson + footer { padding-top: 16px; }
   background: var(--bg);
   color: var(--ink);
 }
-:is(#phone-notice, #friends-note)::backdrop { background: rgb(0 0 0 / 0.6); }
-:is(#phone-notice, #friends-note) h2 { margin: 0 0 12px; font-size: 28px; line-height: 1.15; }
-:is(#phone-notice, #friends-note) p { margin: 0 0 12px; line-height: 1.5; }
-:is(#phone-notice, #friends-note) .btn { width: 100%; margin-top: 12px; }
-#privacy-notice[hidden] { display: none; }
-#privacy-notice { margin: 8px var(--pad) 0; }
+:is(#phone-notice, #privacy-notice, #friends-note)::backdrop { background: rgb(0 0 0 / 0.6); }
+:is(#phone-notice, #privacy-notice, #friends-note) h2 { margin: 0 0 12px; font-size: 28px; line-height: 1.15; }
+:is(#phone-notice, #privacy-notice, #friends-note) p { margin: 0 0 12px; line-height: 1.5; }
+:is(#phone-notice, #privacy-notice, #friends-note) .btn { width: 100%; margin-top: 12px; }
 footer a { display: inline-flex; align-items: center; min-height: 32px; }
 .policy {
   width: min(100%, 720px);

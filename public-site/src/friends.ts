@@ -29,8 +29,11 @@ if (!seen) {
     } catch {}
     document.getElementById("main")?.focus({ preventScroll: true });
   });
-  // On a phone the laptop warning comes first, and this welcome follows once it is closed.
-  const phoneBar = document.getElementById("phone-notice") as HTMLDialogElement | null;
-  if (phoneBar?.open) phoneBar.addEventListener("close", () => note.showModal(), { once: true });
-  else note.showModal();
+  // One popup at a time: the laptop warning and the privacy popup come first, and this welcome follows them.
+  const open = () => {
+    const first = document.querySelector("dialog[open]");
+    if (first) first.addEventListener("close", open, { once: true });
+    else note.showModal();
+  };
+  open();
 }
