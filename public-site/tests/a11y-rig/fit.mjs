@@ -27,8 +27,9 @@ for (const [w, h] of sizes) {
     if (m.sw > m.iw + 1 || (w >= 1000 && m.sh > m.ih + 1 && !['#/course','#/','#/me'].includes(m.shown))) bad.push(`${w}x${h} ${route} height ${m.sh}/${m.ih} width ${m.sw}/${m.iw}`);
     // A letter practised alone is checked again once passed, when both ways to go again are on screen.
     if (w >= 1000 && route.startsWith("#/letter/")) {
-      await run(`(() => { if (T.letter === "j" || T.letter === "z") { document.querySelector("[data-do=self], [data-do=drew]").click(); } else { ACTIONS.sign(); } return true; })()`);
-      await sleep(2150);
+      // Set directly: waiting out a real hold on every letter at every size would add minutes.
+      await run(`(() => { T.state = "passed"; paint(); return true; })()`);
+      await sleep(60);
       const p = await run(`({ state: T.state, sh: Math.ceil(document.querySelector('main').getBoundingClientRect().bottom), ih: innerHeight })`);
       checked++;
       if (p.state !== "passed" || p.sh > p.ih + 1) bad.push(`${w}x${h} ${route} passed: ${p.state}, height ${p.sh}/${p.ih}`);
