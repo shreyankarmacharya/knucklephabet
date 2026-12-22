@@ -470,6 +470,17 @@ h1.plain {
 .laptop-note { border: 1.5px dashed #f4f2efaa; border-radius: 8px; }
 main.lesson + footer { padding-top: 16px; }
 
+/* one letter on its own */
+.crumb { font-size: 15px; padding-inline: var(--pad); }
+.crumb a,
+.whole a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.whole { font-size: 15px; }
+.whole a { padding-inline: 4px; }
+
 /* quiz: the colour rises while you hold */
 .quiz-page .quiz { flex: 1 1 auto; }
 .quiz {
@@ -636,6 +647,28 @@ main.lesson + footer { padding-top: 16px; }
 }
 .two figcaption { font-size: 15px; }
 .two figcaption .palm { display: block; margin-top: 4px; }
+
+/* A letter on its own has a way back above it and a line below, which the camera picture makes room for. */
+.quiz.alone { gap: 6px; }
+.quiz.alone .crumb {
+  background: var(--bg);
+  color: var(--ink);
+  border-radius: 40px;
+}
+.quiz.alone > h1 { font-size: clamp(80px, 15svh, 220px); }
+/* On the passed colour the second choice keeps no fill of its own, so it never looks like the first, in either theme. */
+.quiz.alone[data-state="passed"] .btn.line {
+  background: none;
+  border-color: var(--on);
+  color: var(--on);
+}
+.quiz.alone .mirror { width: min(100%, 560px, max(300px, calc((100svh - 510px) * 4 / 3))); }
+.quiz.alone .whole {
+  background: var(--bg);
+  color: var(--ink);
+  padding-inline: 14px;
+  border-radius: 40px;
+}
 
 /* results */
 .done h1,
@@ -878,7 +911,8 @@ main.lesson + footer { padding-top: 16px; }
   .you .mirror .view { flex: none; aspect-ratio: 4 / 3; }
   .abc { grid-template-columns: repeat(5, 1fr); }
   .top nav a { padding: 8px 10px; }
-  .quiz .mirror { width: 100%; }
+  .quiz .mirror,
+  .quiz.alone .mirror { width: 100%; }
   .two .hand.big { height: 160px; }
   .why li { grid-template-columns: 1fr; gap: 2px; }
   .hands .hand.big { height: 140px; }

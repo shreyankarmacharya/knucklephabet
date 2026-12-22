@@ -1,6 +1,6 @@
 import { D, HANDS } from "../data";
 import { ALL } from "../letters";
-import { lessonOf } from "../progress";
+import { lessonOf, nextLesson, started } from "../progress";
 import { colourOf, describe, list, rivalOf, U } from "../view";
 import { shell } from "./common";
 import { palm } from "./lesson";
@@ -13,6 +13,12 @@ function comparisons(letter?: string) {
   if (!pairs.length) return "";
   return `<section class="alike"><h2>Which letters look alike?</h2>
     <ul>${pairs.map(({ letters }) => `<li><a href="${comparePath(letters)}">${list(letters)}</a></li>`).join("")}</ul></section>`;
+}
+
+/* The way into the whole alphabet from a single letter. A full address, as it is also used on the letters' own pages. */
+export function learnLine() {
+  const i = nextLesson();
+  return `<p class="whole">Want the whole alphabet? <a href="${i < 0 ? "/#/course" : `/#/sign/${i}/0`}">${started() ? "Continue" : "Start"} learning</a></p>`;
 }
 
 function illustration(l: string) {
@@ -34,8 +40,7 @@ export function chart() {
 
 export function instruction(letters: string, title: string, answer: string) {
   const single = letters.length === 1;
-  const lesson = lessonOf(letters[0]);
-  const practice = single ? `sign/${lesson}/${D.LESSONS[lesson].indexOf(letters)}` : `compare/${letters}/0`;
+  const practice = single ? `#/letter/${letters}` : `/#/compare/${letters}/0`;
   const rival = rivalOf(letters);
   const note = single
     ? `${palm(letters) ? `<p>${palm(letters)}</p>` : ""}
@@ -50,8 +55,9 @@ export function instruction(letters: string, title: string, answer: string) {
     <h1 class="title">${title}</h1>
     <p class="lead">${answer}</p>
     <div class="examples">${figures}<div class="directions">${note}
-      <a class="btn" href="/#/${practice}">Practise ${list(letters)}</a>
+      <a class="btn" href="${practice}">Practise ${list(letters)}</a>
       ${D.MOTION[letters] ? "" : "<p>Use a laptop or desktop for camera practice. On a phone, follow the drawings.</p>"}
+      ${single ? learnLine() : ""}
     </div></div>
     ${single ? comparisons(letters) : ""}
     <p><a href="/alphabet/">See all 26 letters</a> or <a href="/">spell your name in ASL</a>.</p>`, "guide");

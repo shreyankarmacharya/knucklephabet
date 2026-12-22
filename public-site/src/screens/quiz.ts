@@ -20,9 +20,12 @@ interface CardFor {
   word?: string[] | null;
   /** The warm-up's lesson number, or "review", for a warm-up. */
   warm?: string;
+  /** A single letter with no queue behind it (screens/letter.ts). Each part stands in for the queue's own: `top` for
+   *  the place in the quiz, `done` for Next, and a link to `lookHref` for Skip. */
+  alone?: { top: string; done: string; lookHref: string; foot: string };
 }
 
-function card(q: Quiz, ctx: CardFor) {
+export function card(q: Quiz, ctx: CardFor) {
   const l = q.order[q.i];
   const n = q.order.length;
   const r = rivalOf(l);
@@ -34,7 +37,11 @@ function card(q: Quiz, ctx: CardFor) {
   const sl = ctx.word ? slots(ctx.word) : [];
   const doubled = ctx.word && isDouble(ctx.word, q.i);
   const selfMarked = T.state === "passed" && T.by === "self";
-  const progress = ctx.word
+  const skip = (label: string) =>
+    ctx.alone ? `<a class="btn line" href="${ctx.alone.lookHref}">${label}</a>` : `<button class="btn line" data-do="skip">Skip</button>`;
+  const progress = ctx.alone
+    ? ctx.alone.top
+    : ctx.word
     ? `<ol class="spelled" style="--n:${ctx.word.length}" aria-label="Spelling ${U(ctx.word.join(""))}, letter ${q.i + 1} of ${n}">${ctx.word
         .map((x, i) => `<li data-s="${sl[i] < q.i ? "done" : sl[i] === q.i ? "now" : "later"}">${sl[i] < q.i && q.how[sl[i]] !== "skip" ? U(x) : `&nbsp;<span class="vh">${sl[i] < q.i ? "skipped" : sl[i] === q.i ? "this letter" : "to come"}</span>`}</li>`)
         .join("")}</ol>`
@@ -52,7 +59,7 @@ function card(q: Quiz, ctx: CardFor) {
         </div>
         ${r ? `<p>${D.MISREADS[l][r]}</p>` : ""}
         <p>${hard(l) && !noCam ? `The camera often struggles with ${U(l)}, so you are the judge. ` : ""}If your hand matches the ${U(l)} drawing, count it.</p>
-        <div class="actions"><button class="btn" data-do="self">Mine matches</button><button class="btn line" data-do="again">Try again</button><button class="btn line" data-do="skip">Skip</button></div>
+        <div class="actions"><button class="btn" data-do="self">Mine matches</button><button class="btn line" data-do="again">Try again</button>${skip("Retry after looking")}</div>
       </div>`
     : `<h1><span class="ask-small">Sign the letter </span>${U(l)}</h1>
       ${
@@ -63,16 +70,17 @@ function card(q: Quiz, ctx: CardFor) {
       ${T.missed && T.state !== "passed" && !noCam && !unavailable() ? hintHtml(l) : ""}
       <div class="actions">${
         T.state === "passed"
-          ? `<button class="btn" data-do="next" data-k="next">${nextLabel}</button>`
+          ? (ctx.alone?.done ?? `<button class="btn" data-do="next" data-k="next">${nextLabel}</button>`)
           : moving
-            ? `<button class="btn" data-do="drew" data-k="next">I drew it</button><button class="btn line" data-do="skip">Skip</button>`
-            : `${T.state === "missed" ? `<button class="btn" data-do="again">Try again</button>` : ""}${hard(l) || noCam ? `<button class="btn line" data-do="peek">${peekLabel}</button>` : ""}<button class="btn line" data-do="skip">Skip</button>`
+            ? `<button class="btn" data-do="drew" data-k="next">I drew it</button>${skip("Look at " + U(l))}`
+            : `${T.state === "missed" ? `<button class="btn" data-do="again">Try again</button>` : ""}${hard(l) || noCam ? `<button class="btn line" data-do="peek">${peekLabel}</button>` : ""}${skip("Look at " + U(l))}`
       }</div>`;
   // A new place, or the drawing shown or hidden again, is a new view, and starts at its heading.
-  return `<div class="quiz ${c}" data-state="${T.state}" data-view="q${q.id}:${q.i}:${compareOn ? "compare" : "ask"}" data-fill>
+  return `<div class="quiz ${c}${ctx.alone ? " alone" : ""}" data-state="${T.state}" data-view="q${q.id}:${q.i}:${compareOn ? "compare" : "ask"}" data-fill>
     <i class="flood" aria-hidden="true"></i>
     ${progress}
     ${body}
+    ${ctx.alone?.foot ?? ""}
   </div>`;
 }
 

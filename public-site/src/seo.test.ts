@@ -5,11 +5,11 @@ import { pageForPath, pageTitle, publicPages } from "./publicPages";
 import { metadata, origin, renderPages, sitemap, structuredData } from "./seo";
 
 describe("public addresses", () => {
-  it("maps every letter to its actual lesson and step", () => {
+  it("offers practice of that letter alone, in place, and a separate way into the alphabet", () => {
     for (const l of ALL) {
-      const i = D.LESSONS.findIndex((group) => group.includes(l));
       const html = pageForPath(`/alphabet/${l}/`)?.render();
-      expect(html).toContain(`href="/#/sign/${i}/${D.LESSONS[i].indexOf(l)}"`);
+      expect(html).toContain(`href="#/letter/${l}">Practise ${l.toUpperCase()}</a>`);
+      expect(html).toContain('Want the whole alphabet? <a href="/#/sign/0/0">Start learning</a>');
       expect(html).toContain(D.HANDSHAPES[l] || D.MOTION[l]);
       expect(html).toContain(`alt="ASL letter ${l.toUpperCase()}"`);
     }

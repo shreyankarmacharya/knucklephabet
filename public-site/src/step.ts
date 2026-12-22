@@ -105,7 +105,8 @@ export function misread(seen?: string) {
     T.misses++;
     T.state = T.misses >= 2 ? "stuck" : "missed";
     T.read = other;
-    say(T.state === "stuck" ? "Compare the shapes, then decide" : "No match yet. Try again or skip");
+    // A letter practised on its own has nothing to skip to.
+    say(T.state === "stuck" ? "Compare the shapes, then decide" : Q?.key.startsWith("letter:") ? "No match yet. Try again" : "No match yet. Try again or skip");
   }
   paint();
 }
