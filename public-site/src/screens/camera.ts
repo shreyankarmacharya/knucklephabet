@@ -1,13 +1,13 @@
 /* The camera's place on a lesson or quiz: the live picture, or an honest account of why there is none. Also what the
    camera's readings and buttons do. */
-import { START, step, type Attempt } from "../camera/attempt";
+import { begin, START, step, type Attempt } from "../camera/attempt";
 import type { Reading } from "../camera/smoothing";
 import { failedHeading } from "../camera/problems";
 import { cameraView, live, onLiveChange, onLiveReading, pretend, pretending, resetHand, REAL, turnOff, turnOn, type Pretend } from "../live";
 import { update } from "../progress";
 import { paint, setAim } from "../router";
 import { screen } from "../screen";
-import { again, caption, finishPass, HOLD, misread, refreshCaption, say, T } from "../step";
+import { again, caption, finishPass, HOLD, misread, refreshCaption, say, setStillUp, stillUp, T } from "../step";
 import { esc, hard, phone, TOOLS, U } from "../view";
 
 /* After the camera turns on or off, focus lands on what the camera area now says. */
@@ -122,6 +122,8 @@ let attempt: Attempt = START;
 let attemptKey = "";
 const resetHold = () => {
   attempt = START;
+  // The next reading begins a new try, even at the same step, so a retry in place waits for the hand to leave too.
+  attemptKey = "";
 };
 /** For the test rig: the wrong letter being waited on. */
 export const waitingOn = () => attempt.wrong;
@@ -150,7 +152,7 @@ export function onReading(reading: Pick<Reading, "letter"> | null, now: number) 
   const key = `${T.key}|${T.mode}`;
   if (key !== attemptKey) {
     attemptKey = key;
-    resetHold();
+    attempt = begin(target, stillUp);
   }
   if (T.mode === "study" && T.read !== letter) {
     T.read = letter;
@@ -160,8 +162,13 @@ export function onReading(reading: Pick<Reading, "letter"> | null, now: number) 
   attempt = next.attempt;
   const event = next.event;
   if (!event) return;
-  if (event.kind === "pass") finishPass(target);
-  else if (event.kind === "hold" || event.kind === "release") {
+  if (event.kind === "pass") {
+    setStillUp(target);
+    finishPass(target);
+  } else if (event.kind === "clear") {
+    setStillUp(null);
+    paint();
+  } else if (event.kind === "hold" || event.kind === "release") {
     T.state = event.kind === "hold" ? "holding" : "idle";
     paint();
   } else misread(event.letter); // The miss redraws the screen at once, with its hint.
