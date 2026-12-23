@@ -218,7 +218,7 @@ const contrast = `(fg,bg)=>{const p=(c)=>c.match(/[\\d.]+/g).slice(0,3).map(Numb
     check("a J and O quiz names J as the exception", /except J/.test(mixed), mixed);
     await s.go("#/sign/name/2", CAMON("{}", "Jazz"));
     const say = await s.text(".say");
-    check("JAZZ's double Z cue says nothing about the camera", /Double letters/.test(say) && !/camera counts/.test(say), say);
+    check("JAZZ's double Z cue says nothing about the camera", /Double Z: draw it twice/.test(say) && !/camera counts/.test(say), say);
     await s.go("#/test/name", CAMON("{}", "Jazz"));
     await s.run(`ACTIONS.drew();ACTIONS.next();ACTIONS.peek();ACTIONS.self();ACTIONS.next()`); await sleep(100);
     check("the quiz says the Z is a double", /Double Z/.test(await s.text(".quiz")), await s.text(".quiz"));
@@ -932,6 +932,27 @@ const contrast = `(fg,bg)=>{const p=(c)=>c.match(/[\\d.]+/g).slice(0,3).map(Numb
     await s.send("Emulation.setTimezoneOverride", { timezoneId: "" });
     await s.load();
     check("no script errors", !s.errors.length, s.errors);
+  });
+  s.close();
+}
+
+{
+  const s = await open();
+  await section("Z flips for a left hand, and double J and Z are drawn twice", async () => {
+    const flip = (sel) => s.run(`getComputedStyle(document.querySelector('${sel}')).transform`);
+    for (const l of ["j", "z"]) {
+      for (const left of [false, true]) {
+        await s.go("#/letter/" + l, RET + `;S.left=${left};theme()`);
+        check(`${l} drawing ${left ? "flips for a left hand" : "stays as drawn for a right hand"}`, (await flip(".ref .hand")) === (left ? "matrix(-1, 0, 0, 1, 0, 0)" : "none"), await flip(".ref .hand"));
+      }
+    }
+    await s.go("#/sign/name-buzz/2", RET + ";S.left=false;theme()");
+    check("a double Z lesson says to draw it twice", (await s.text(".say")).includes("Double Z: draw it twice.") && !/bounce|slide/.test(await s.text("main")), await s.text(".say"));
+    await s.go("#/sign/name-anna/1");
+    check("a double still letter keeps the bounce or slide", (await s.text(".say")).includes("small bounce or a slide"), await s.text(".say"));
+    await s.go("#/test/name-hajj");
+    await s.run(`(()=>{Q.i=2;paint();return 1})()`); await sleep(150);
+    check("a double J in the quiz says to draw it twice", (await s.text(".moving")).includes("Double J: draw it twice."), await s.text("main"));
   });
   s.close();
 }

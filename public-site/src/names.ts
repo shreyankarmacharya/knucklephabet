@@ -19,7 +19,8 @@ export function nameNote(raw: string): string {
   return notes.join(" ");
 }
 
-/* Double letters: the same letter twice in a row is signed once, with a small bounce or slide. A longer run is split
+/* Double letters: the same letter twice in a row is one step: a still letter is held once with a
+   small bounce or slide, and J and Z are drawn twice. A longer run is split
    into pairs, so three in a row is a double and then a single, and nothing is ever called double that is not. */
 
 /** The place each letter takes once doubles are paired up: A, N, N, A gives 0, 1, 1, 2, and A, A, A gives 0, 0, 1. */

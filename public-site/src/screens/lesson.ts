@@ -11,9 +11,10 @@ import { colourOf, describe, hand, hard, phone, rivalOf, TOOLS, U } from "../vie
 import { cam, camOffBox, goOn, hintHtml, laptopNote, nohandTips, unavailable } from "./camera";
 import { colourAt, isLesson, isMine, nameAddressRight, nameOf, needsSetup, PAIRS, pairLink, pick, setLetters, shell, strip } from "./common";
 
-/* ---- Double letters: a small bounce or a slide, and the camera counts the letter once ---- */
+/* ---- Double letters: a small bounce or a slide, and the camera counts the letter once. J and Z already move, so they
+   are drawn twice instead. ---- */
 const DOUBLE_TIP = "Double letters get a small bounce or a slide sideways. Either is fine, and the camera counts it once.";
-/* For a letter the camera is not checking: drawn in the air, the camera off, or a phone. */
+/* For a letter the camera is not checking: the camera off, or a phone. */
 const DOUBLE_TIP_NO_CAMERA = "Double letters get a small bounce or a slide sideways. Either is fine.";
 
 /* Recorded data: almost every letter is signed palm to the camera. */
@@ -128,7 +129,7 @@ export const lesson: Page = {
           ${notes(l)}
           ${rival ? `<p class="mixed">Looks a bit like ${U(rival)}. ${D.MISREADS[l][rival]}</p>` : ""}
           ${pair ? `<p>${pairLink(pair)}</p>` : ""}
-          ${isName && isDouble(word, at) ? `<p class="mixed">${checking && !screen.camOff ? DOUBLE_TIP : DOUBLE_TIP_NO_CAMERA}</p>` : ""}
+          ${isName && isDouble(word, at) ? `<p class="mixed">${moving ? `Double ${U(l)}: draw it twice.` : checking && !screen.camOff ? DOUBLE_TIP : DOUBLE_TIP_NO_CAMERA}</p>` : ""}
           ${isName && letters.slice(0, at).includes(l) ? `<p class="mixed">You met ${U(l)} earlier in ${isMine(word) ? "your name" : U(word.join(""))}. Sign it again here.</p>` : ""}
           ${checking && hard(l) && !screen.camOff && !passed ? `<p class="mixed">The camera often struggles with ${U(l)}, so you are the judge. If your hand matches the drawing, mark it yourself.</p>` : ""}
         </div>
