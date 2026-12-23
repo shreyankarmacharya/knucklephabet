@@ -1,14 +1,20 @@
 export const LESSONS = ["blw", "aiv", "dfy", "oks", "cut", "egr", "hmq", "npx", "jz"];
 
 export const MOTION: Readonly<Record<string, string>> = {
-  j: "Start with I. Turn your forearm slightly as your little finger moves down and curves up toward your thumb.",
+  j: "Start with I. Move your little finger down, then curve it toward your thumb side. Turn your forearm as you go, so you finish with your palm facing you.",
   z: "Point with your index finger. Draw a Z in the air, across the top, diagonally down and back, then across the bottom.",
 };
 
+/* What to do with your hand, above all where the drawing alone could mislead. */
 export const TIPS: Readonly<Record<string, string>> = {
   a: "Let your thumb rest gently against the side of your index finger.",
   b: "Let your thumb fold across your palm.",
-  i: "Rest your thumb across your folded fingers.",
+  c: "Leave a wide gap between your fingertips and thumb. The drawing shows it from the front, so the gap is hard to see. Some signers turn the hand to the side.",
+  g: "Straighten your index finger fully. It looks short in the drawing.",
+  i: "Rest your thumb against your folded index finger.",
+  o: "Touch all four fingertips to your thumb. There is a round hole in the middle that the drawing hides.",
+  p: "Fold only your ring and little fingers.",
+  q: "In the drawing, the shorter one pointing down is your thumb, not your middle finger.",
 };
 
 export interface Contrast {

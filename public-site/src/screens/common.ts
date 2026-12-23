@@ -82,7 +82,7 @@ export function columns(letters: string[], link = true) {
   const set = nameSet(letters);
   return letters
     .map((l, i) => {
-      const note = place[i] === place[i - 1] ? "Double: bounce or slide" : tried(l) ? "You know it" : "New to you";
+      const note = place[i] === place[i - 1] ? (D.MOTION[l] ? "Double: draw it twice" : "Double: bounce or slide") : tried(l) ? "You know it" : "New to you";
       const inner = `<b>${U(l)}</b>${hand(l, "", link ? "" : "Handshape for " + U(l))}<span>${note}</span>`;
       const cls = `col ${nameColour(l, letters)}`;
       return link ? `<a class="${cls}" href="#/sign/${set}/${place[i]}">${inner}</a>` : `<div class="${cls}">${inner}</div>`;

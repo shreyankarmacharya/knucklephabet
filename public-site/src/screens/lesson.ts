@@ -11,9 +11,10 @@ import { colourOf, describe, hand, hard, phone, rivalOf, TOOLS, U } from "../vie
 import { cam, camOffBox, goOn, hintHtml, laptopNote, nohandTips, unavailable } from "./camera";
 import { colourAt, isLesson, isMine, nameAddressRight, nameOf, needsSetup, PAIRS, pairLink, pick, setLetters, shell, strip } from "./common";
 
-/* ---- Double letters: a small bounce or a slide, and the camera counts the letter once ---- */
+/* ---- Double letters: a small bounce or a slide, and the camera counts the letter once. J and Z already move, so they
+   are drawn twice instead. ---- */
 const DOUBLE_TIP = "Double letters get a small bounce or a slide sideways. Either is fine, and the camera counts it once.";
-/* For a letter the camera is not checking: drawn in the air, the camera off, or a phone. */
+/* For a letter the camera is not checking: the camera off, or a phone. */
 const DOUBLE_TIP_NO_CAMERA = "Double letters get a small bounce or a slide sideways. Either is fine.";
 
 /* Recorded data: almost every letter is signed palm to the camera. */
@@ -24,6 +25,11 @@ const PALM: Record<string, string> = {
   q: "Palm down. Point down.",
 };
 export const palm = (l: string) => (D.MOTION[l] ? "" : PALM[l] || "Palm to the camera.");
+
+const MIRROR = "Drawn like a mirror, to match your hand in the camera.";
+
+/** The lines under a letter's description, the same wherever the letter is taught. */
+export const notes = (l: string) => [palm(l), D.TIPS[l], MIRROR].filter(Boolean).map((x) => `<p>${x}</p>`).join("");
 
 const metBut = (c: { letters: string }, l: string) => [...c.letters].every((x) => x === l || tried(x));
 /* Prefer the pair that holds the letter the camera confuses it with, so the link matches the "looks like" line above it. */
@@ -120,11 +126,10 @@ export const lesson: Page = {
         ${hand(l, "big")}
         <div class="say">
           <p class="desc">${describe(l)}</p>
-          ${palm(l) ? `<p>${palm(l)}</p>` : ""}
-          ${D.TIPS[l] ? `<p>${D.TIPS[l]}</p>` : ""}
+          ${notes(l)}
           ${rival ? `<p class="mixed">Looks a bit like ${U(rival)}. ${D.MISREADS[l][rival]}</p>` : ""}
           ${pair ? `<p>${pairLink(pair)}</p>` : ""}
-          ${isName && isDouble(word, at) ? `<p class="mixed">${checking && !screen.camOff ? DOUBLE_TIP : DOUBLE_TIP_NO_CAMERA}</p>` : ""}
+          ${isName && isDouble(word, at) ? `<p class="mixed">${moving ? `Double ${U(l)}: draw it twice.` : checking && !screen.camOff ? DOUBLE_TIP : DOUBLE_TIP_NO_CAMERA}</p>` : ""}
           ${isName && letters.slice(0, at).includes(l) ? `<p class="mixed">You met ${U(l)} earlier in ${isMine(word) ? "your name" : U(word.join(""))}. Sign it again here.</p>` : ""}
           ${checking && hard(l) && !screen.camOff && !passed ? `<p class="mixed">The camera often struggles with ${U(l)}, so you are the judge. If your hand matches the drawing, mark it yourself.</p>` : ""}
         </div>

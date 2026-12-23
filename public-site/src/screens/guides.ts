@@ -3,7 +3,7 @@ import { ALL } from "../letters";
 import { lessonOf, nextLesson, started } from "../progress";
 import { colourOf, describe, list, U } from "../view";
 import { shell } from "./common";
-import { palm } from "./lesson";
+import { notes } from "./lesson";
 
 export const letterPath = (letter: string) => `/alphabet/${letter}/`;
 export const comparePath = (letters: string) => `/compare/${letters}/`;
@@ -55,7 +55,7 @@ export function learnLine() {
 
 function illustration(l: string, alt = `ASL letter ${U(l)}`) {
   const src = import.meta.env.MODE === "production" ? `/hands/asl-${l}.svg` : HANDS[l];
-  return `<img class="letter-art${l === "z" ? " fixed" : ""}" src="${src}" alt="${alt}" width="180" height="240">`;
+  return `<img class="letter-art" src="${src}" alt="${alt}" width="180" height="240">`;
 }
 
 function drawing(l: string) {
@@ -75,7 +75,7 @@ export function instruction(letters: string, title: string, answer: string) {
   const single = letters.length === 1;
   const practice = single ? `#/letter/${letters}` : `/#/compare/${letters}/0`;
   const note = single
-    ? `${palm(letters) ? `<p>${palm(letters)}</p>` : ""}
+    ? `${notes(letters)}
        ${D.MOTION[letters] ? "<p>Check this movement yourself. The camera only checks still letters.</p>" : ""}`
     : "";
   const figures = [...letters].map((l) => `<figure>

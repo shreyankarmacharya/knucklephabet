@@ -22,7 +22,7 @@ export function hand(letter: string, cls = "", label?: string) {
   const src = HANDS[letter];
   const name = label === "" ? 'aria-hidden="true"' : `role="img" aria-label="${esc(label || "Handshape for " + U(letter))}"`;
   if (!src) return `<span class="hand missing ${cls}" ${name}>${U(letter)}</span>`;
-  return `<span class="hand ${cls}${letter === "z" ? " fixed" : ""}" ${name} style="--h:url('${src}')"></span>`;
+  return `<span class="hand ${cls}" ${name} style="--h:url('${src}')"></span>`;
 }
 
 /* Drawings mirror for left-handed signers, so the picture matches their own hand. */

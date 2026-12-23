@@ -64,7 +64,7 @@ export function card(q: Quiz, ctx: CardFor) {
     : `<h1><span class="ask-small">Sign the letter </span>${U(l)}</h1>
       ${
         moving
-          ? `<div class="moving"><p>${selfMarked ? `You marked ${U(l)} yourself.` : `${U(l)} is drawn in the air. The camera can't check it, so you do.`}</p>${doubled && !selfMarked ? `<p>Double ${U(l)}: small bounce or slide.</p>` : ""}</div>`
+          ? `<div class="moving"><p>${selfMarked ? `You marked ${U(l)} yourself.` : `${U(l)} is drawn in the air. The camera can't check it, so you do.`}</p>${doubled && !selfMarked ? `<p>Double ${U(l)}: draw it twice.</p>` : ""}</div>`
           : `<p class="hush">${T.state === "passed" ? "" : doubled ? `Double ${U(l)}: small bounce or slide.${noCam ? "" : " The camera counts it once."}` : "No drawing this time."}</p>${noCam ? camOffBox(true) : cam()}`
       }
       ${T.missed && T.state !== "passed" && !noCam && !unavailable() ? hintHtml(l) : ""}

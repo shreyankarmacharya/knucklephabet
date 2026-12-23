@@ -1069,7 +1069,7 @@ button.inline {
 .tile:focus-visible { outline: 3px solid var(--on); outline-offset: -6px; }
 .tile:hover b { text-decoration: underline; }
 .letter-art { width: min(85%, 180px); height: auto; aspect-ratio: 3 / 4; object-fit: contain; }
-.left .letter-art:not(.fixed) { transform: scaleX(-1); }
+.left .letter-art { transform: scaleX(-1); }
 @media (forced-colors: active) {
   .letter-art { forced-color-adjust: none; background: white; }
 }
