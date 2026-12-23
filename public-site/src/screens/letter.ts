@@ -8,7 +8,7 @@ import { Q, quiz, studyKey, T, target } from "../step";
 import { colourOf, describe, hand, hard, phone, rivalOf, U } from "../view";
 import { needsSetup, shell } from "./common";
 import { learnLine, letterPath } from "./guides";
-import { palm, setupPage, youHtml } from "./lesson";
+import { notes, setupPage, youHtml } from "./lesson";
 import { card } from "./quiz";
 
 const lookHash = (l: string) => `#/letter/${l}`;
@@ -54,8 +54,7 @@ function look(l: string) {
         ${hand(l, "big")}
         <div class="say">
           <p class="desc">${describe(l)}</p>
-          ${palm(l) ? `<p>${palm(l)}</p>` : ""}
-          ${D.TIPS[l] ? `<p>${D.TIPS[l]}</p>` : ""}
+          ${notes(l)}
           ${rival ? `<p class="mixed">Looks a bit like ${U(rival)}. ${D.MISREADS[l][rival]}</p>` : ""}
           ${checking && hard(l) && !screen.camOff && !passed ? `<p class="mixed">The camera often struggles with ${U(l)}, so you are the judge. If your hand matches the drawing, mark it yourself.</p>` : ""}
         </div>

@@ -106,7 +106,7 @@ export const camOffBox = (quiz: boolean) =>
 const HINTS: Record<string, string> = {
   c: "Curve your fingers together in one smooth arc, as if holding a cup, and leave a gap above your thumb.",
   e: "Rest your fingertips on your thumb, with the thumb tucked underneath.",
-  p: "P is K tipped forward: point your index toward the camera and your middle finger down.",
+  p: "Tip K forward until your middle finger points down. Fold only your ring and little fingers.",
   q: "Only your index finger and thumb point down. Keep your middle finger folded.",
 };
 

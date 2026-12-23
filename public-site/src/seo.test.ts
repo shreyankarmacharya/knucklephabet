@@ -31,6 +31,14 @@ describe("public addresses", () => {
     }
   });
 
+  it("shows each letter's tip on its page, and says the drawing is mirrored except for Z, which never flips", () => {
+    for (const l of ALL) {
+      const html = pageForPath(`/alphabet/${l}/`)?.render() ?? "";
+      if (D.TIPS[l]) expect(html).toContain(`<p>${D.TIPS[l]}</p>`);
+      expect(html.includes("Drawn like a mirror")).toBe(l !== "z");
+    }
+  });
+
   it("lists every look-alike for a letter, and leaves the section out when there is none", () => {
     for (const l of ALL) {
       const html = pageForPath(`/alphabet/${l}/`)?.render() ?? "";
@@ -82,8 +90,10 @@ describe("public addresses", () => {
     expect(urls).toEqual(publicPages.map(({ path }) => origin + path));
     expect(new Set(urls).size).toBe(4 + ALL.length + D.CONTRASTS.length);
     const dates = Object.fromEntries([...xml.matchAll(/<loc>([^<]+)<\/loc><lastmod>([^<]+)<\/lastmod>/g)].map((m) => [m[1], m[2]]));
+    const redrawn = ["/alphabet/", ...[..."bcgijopq"].map((l) => `/alphabet/${l}/`)];
     for (const { path } of publicPages) {
-      expect(dates[origin + path]).toBe(path === "/about/" || path === "/privacy/" ? "2026-12-18" : "2026-12-22");
+      const expected = path === "/about/" || path === "/privacy/" ? "2026-12-18" : redrawn.includes(path) ? "2026-12-23" : "2026-12-22";
+      expect(dates[origin + path]).toBe(expected);
     }
     expect(xml).not.toContain("#");
   });

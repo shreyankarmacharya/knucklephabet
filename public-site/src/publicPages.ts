@@ -19,6 +19,9 @@ export interface PublicPage extends Page {
 
 const UNCHANGED = "2026-12-18";
 const REVISED = "2026-12-22";
+/* The letters with a new drawing or clearer notes, and the chart that shows them. */
+const REDRAWN = "2026-12-23";
+const REDRAWN_LETTERS = "bcgijopq";
 
 /* One letter. The words people search with are "sign language", so the title, heading and first sentence all use them. */
 function letterGuide(l: string): PublicPage {
@@ -29,7 +32,7 @@ function letterGuide(l: string): PublicPage {
     path: letterPath(l),
     title: `Letter ${U(l)} in sign language (ASL): ${moving ? "how to draw it" : "try it on your webcam"}`,
     description: moving ? sentence : sentence + " Check yours with your webcam, free.",
-    letters: l, picture: letterPicture(l), modified: REVISED,
+    letters: l, picture: letterPicture(l), modified: REDRAWN_LETTERS.includes(l) ? REDRAWN : REVISED,
     render: () => instruction(l, heading, sentence),
   };
 }
@@ -52,7 +55,7 @@ export const publicPages: PublicPage[] = [
   {
     path: "/alphabet/", title: "American Sign Language (ASL) alphabet chart, printable",
     description: "All 26 letters of the American Sign Language (ASL) alphabet, with a free printable chart. Choose a letter for signing instructions and see how J and Z move.",
-    picture: CHART, modified: REVISED,
+    picture: CHART, modified: REDRAWN,
     render: chart,
   },
   ...ALL.map(letterGuide),
