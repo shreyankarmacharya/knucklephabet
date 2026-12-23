@@ -55,7 +55,7 @@ export function learnLine() {
 
 function illustration(l: string, alt = `ASL letter ${U(l)}`) {
   const src = import.meta.env.MODE === "production" ? `/hands/asl-${l}.svg` : HANDS[l];
-  return `<img class="letter-art${l === "z" ? " fixed" : ""}" src="${src}" alt="${alt}" width="180" height="240">`;
+  return `<img class="letter-art" src="${src}" alt="${alt}" width="180" height="240">`;
 }
 
 function drawing(l: string) {

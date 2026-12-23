@@ -31,11 +31,11 @@ describe("public addresses", () => {
     }
   });
 
-  it("shows each letter's tip on its page, and says the drawing is mirrored except for Z, which never flips", () => {
+  it("shows each letter's tip on its page, and says the drawing is mirrored", () => {
     for (const l of ALL) {
       const html = pageForPath(`/alphabet/${l}/`)?.render() ?? "";
       if (D.TIPS[l]) expect(html).toContain(`<p>${D.TIPS[l]}</p>`);
-      expect(html.includes("Drawn like a mirror")).toBe(l !== "z");
+      expect(html).toContain("Drawn like a mirror");
     }
   });
 

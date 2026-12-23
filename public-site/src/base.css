@@ -89,7 +89,7 @@ button {
   mask: var(--h) center / contain no-repeat;
   flex: none;
 }
-.left .hand:not(.missing, .fixed) {
+.left .hand:not(.missing) {
   transform: scaleX(-1);
 }
 .handed {

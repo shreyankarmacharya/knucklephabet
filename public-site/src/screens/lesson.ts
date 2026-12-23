@@ -25,11 +25,10 @@ const PALM: Record<string, string> = {
 };
 export const palm = (l: string) => (D.MOTION[l] ? "" : PALM[l] || "Palm to the camera.");
 
-/* Z is the one drawing that never flips for a left hand, so it makes no promise to match. */
 const MIRROR = "Drawn like a mirror, to match your hand in the camera.";
 
 /** The lines under a letter's description, the same wherever the letter is taught. */
-export const notes = (l: string) => [palm(l), D.TIPS[l], l === "z" ? "" : MIRROR].filter(Boolean).map((x) => `<p>${x}</p>`).join("");
+export const notes = (l: string) => [palm(l), D.TIPS[l], MIRROR].filter(Boolean).map((x) => `<p>${x}</p>`).join("");
 
 const metBut = (c: { letters: string }, l: string) => [...c.letters].every((x) => x === l || tried(x));
 /* Prefer the pair that holds the letter the camera confuses it with, so the link matches the "looks like" line above it. */
