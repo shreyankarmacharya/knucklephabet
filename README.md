@@ -1,10 +1,16 @@
 # Knucklephabet
 
-Knucklephabet is a free website that teaches beginners the American Sign Language (ASL) fingerspelling alphabet. You sign each letter to your webcam and it tells you what it saw.
+## Spell your name in ASL
 
-Hand tracking and the letter model both run in your browser, so no video leaves your device.
+<a href="https://knucklephabet.vercel.app"><img src="docs/spell-sam.png" width="600" alt="Open Knucklephabet: the name Sam fingerspelled in ASL with hand drawings of S, A and M"></a>
 
-Try it at **[knucklephabet.vercel.app](https://knucklephabet.vercel.app)**. Camera practice needs a laptop or desktop with a webcam. You can browse the [ASL alphabet chart](https://knucklephabet.vercel.app/alphabet/) and compare letters on a phone or with JavaScript off.
+<sub>"Sam", drawn like a mirror: what you see on your own camera.</sub>
+
+**[Type your name and see it in hands](https://knucklephabet.vercel.app)**
+
+Then sign it to your webcam on a laptop or desktop. The camera checks 24 letters; J and Z move, so you check those yourself. Hand tracking and the letter model both run in your browser, so your video never leaves your device.
+
+Knucklephabet is a free website that teaches beginners the American Sign Language (ASL) fingerspelling alphabet. You can browse the [ASL alphabet chart](https://knucklephabet.vercel.app/alphabet/) and compare letters on a phone or with JavaScript off.
 
 | A lesson | Your progress |
 |---|---|
